@@ -63,3 +63,31 @@ test("service and destination pages link back to the blog", async ({ page }) => 
   await page.goto("/es/traslado-aeropuerto-palma-alcudia/");
   await expect(page.locator('main a[href^="/es/blog/"]').first()).toBeVisible();
 });
+
+test("main navigation: crawlable dropdown links, keyboard and fits at 1024px", async ({ page, request, isMobile }) => {
+  test.skip(isMobile, "desktop navigation");
+  // Links must be present in the server HTML even when the menus are closed.
+  const html = await (await request.get("/en/")).text();
+  for (const href of ["/en/palma-airport-transfers/", "/en/palma-airport-to-alcudia/", "/en/minibus-mallorca/", "/en/blog/"]) expect(html).toContain(`href="${href}"`);
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto("/en/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav).toBeVisible();
+  const trigger = nav.getByRole("button", { name: "Destinations" });
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(nav.getByRole("link", { name: /Palma Airport to Alc[uú]dia/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  const [sw, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(sw).toBeLessThanOrEqual(vw);
+});
+
+test("mobile menu shows services and destinations groups", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "mobile navigation");
+  await page.goto("/es/");
+  await page.getByRole("button", { name: /Menú/ }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile" });
+  await menu.getByText("Destinos", { exact: true }).click();
+  await expect(menu.getByRole("link", { name: /Aeropuerto a Alc[uú]dia/ })).toBeVisible();
+});
