@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DestinationPage } from "@/components/pages/DestinationPage";
-import { GuidePage } from "@/components/pages/GuidePage";
+import { BlogIndexPage } from "@/components/pages/BlogIndexPage";
+import { BlogPostPage } from "@/components/pages/BlogPostPage";
 import { HomePage } from "@/components/pages/HomePage";
 import { ServicePage } from "@/components/pages/ServicePage";
-import { AboutPage, ContactPage, DestinationsIndexPage, FaqsPage, FleetPage, GuidesIndexPage, LegalPageView, PartnersPage } from "@/components/pages/SimplePages";
+import { AboutPage, ContactPage, DestinationsIndexPage, FaqsPage, FleetPage, LegalPageView, PartnersPage } from "@/components/pages/SimplePages";
 import { BookPage } from "@/components/pages/booking/BookPage";
 import { ConfirmationPage } from "@/components/pages/booking/ConfirmationPage";
 import { ManagePage } from "@/components/pages/booking/ManagePage";
 import { MockPaymentPage } from "@/components/pages/booking/MockPaymentPage";
 import { destinationById } from "@/lib/content/destinations";
-import { guideById } from "@/lib/content/guides";
+import { blogPostById, clusterLabels } from "@/lib/content/blog";
 import { legalPages } from "@/lib/content/legal";
 import { staticPageById } from "@/lib/content/pages";
 import { serviceById } from "@/lib/content/services";
@@ -49,8 +50,8 @@ function titleAndDescription(route: RouteEntry, locale: Locale): { title: string
       const c = destinationById.get(d.id)!.copy[locale];
       return { title: c.title, description: c.description };
     }
-    case "guide": {
-      const c = guideById.get(d.id)!.copy;
+    case "blog": {
+      const c = blogPostById.get(d.id)!.locales[locale]!;
       return { title: c.title, description: c.description };
     }
     case "legal": {
@@ -68,7 +69,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[[...slu
   const { locale: l, slug } = await params;
   const { locale, route } = resolve(l, slug);
   const { title, description } = titleAndDescription(route, locale);
-  return buildMetadata({ locale, routeKey: route.key, title, description });
+  const post = route.def.kind === "blog" ? blogPostById.get(route.def.id) : undefined;
+  const article = post ? { publishedTime: post.datePublished, modifiedTime: post.dateModified, section: clusterLabels[post.cluster][locale] } : undefined;
+  return buildMetadata({ locale, routeKey: route.key, title, description, article });
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/[[...slug]]">) {
@@ -80,8 +83,8 @@ export default async function Page({ params }: PageProps<"/[locale]/[[...slug]]"
       return <ServicePage locale={locale} id={d.id} />;
     case "destination":
       return <DestinationPage locale={locale} id={d.id} />;
-    case "guide":
-      return <GuidePage locale={locale} id={d.id} />;
+    case "blog":
+      return <BlogPostPage locale={locale} id={d.id} />;
     case "legal":
       return <LegalPageView locale={locale} id={d.id} />;
     case "bookConfirmation":
@@ -97,7 +100,7 @@ export default async function Page({ params }: PageProps<"/[locale]/[[...slug]]"
         case "partners": return <PartnersPage locale={locale} />;
         case "faqs": return <FaqsPage locale={locale} />;
         case "contact": return <ContactPage locale={locale} />;
-        case "guides": return <GuidesIndexPage locale={locale} />;
+        case "guides": return <BlogIndexPage locale={locale} />;
         case "book": return <BookPage locale={locale} />;
         case "manage": return <ManagePage locale={locale} />;
       }

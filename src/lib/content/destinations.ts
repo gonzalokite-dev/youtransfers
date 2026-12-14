@@ -1162,14 +1162,14 @@ export const destinations: Destination[] = [
         clusterVolume: null,
         market: "UK",
         primaryKeyword: "transfer palma airport to palma",
-        secondaryKeywords: ["palma airport to palma city centre", "taxi palma airport to palma"],
+        secondaryKeywords: ["private transfer palma airport to palma", "palma airport transfer to palma hotel"],
         intent: "Transaccional",
         priority: "Media",
         source: "excel",
         justification:
           "Desviación justificada: el Excel asigna 'transfer palma airport to palma' (150/mes) al cluster Palma Airport EN. Se traslada a esta URL más específica para que la página del aeropuerto no compita con la de destino.",
       },
-      es: proposedEs("traslado aeropuerto palma centro", ["transfer aeropuerto palma ciudad", "aeropuerto palma al centro"], ES_JUSTIFICATION),
+      es: proposedEs("traslado aeropuerto palma centro", ["transfer aeropuerto palma ciudad", "traslado privado aeropuerto palma hotel"], ES_JUSTIFICATION),
     },
     copy: {
       en: {

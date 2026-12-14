@@ -95,14 +95,18 @@ export function faqLd(url: string, faqs: Faq[]): Json {
   };
 }
 
-export function articleLd(args: { url: string; headline: string; description: string; dateModified: string; locale: Locale }): Json {
+export function articleLd(args: { url: string; headline: string; description: string; dateModified: string; datePublished?: string; locale: Locale; type?: "Article" | "BlogPosting"; section?: string; keywords?: string[]; wordCount?: number }): Json {
   return {
-    "@type": "Article",
+    "@type": args.type ?? "Article",
+    ...(args.section ? { articleSection: args.section } : {}),
+    ...(args.keywords?.length ? { keywords: args.keywords.join(", ") } : {}),
+    ...(args.wordCount ? { wordCount: args.wordCount } : {}),
+    image: `${siteUrl}/images/brand/og-default.jpg`,
     "@id": `${args.url}#article`,
     headline: args.headline,
     description: args.description,
     dateModified: args.dateModified,
-    datePublished: args.dateModified,
+    datePublished: args.datePublished ?? args.dateModified,
     inLanguage: localeMeta[args.locale].htmlLang,
     author: { "@id": ids.organization },
     publisher: { "@id": ids.organization },

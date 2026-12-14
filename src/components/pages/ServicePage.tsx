@@ -1,3 +1,4 @@
+import { FromTheBlog } from "@/components/blog/FromTheBlog";
 import Link from "next/link";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { widgetText } from "@/components/booking/widgetText";
@@ -97,6 +98,7 @@ export function ServicePage({ locale, id }: { locale: Locale; id: ServiceId }) {
         </section>
       )}
 
+      <FromTheBlog locale={locale} service={id} />
       <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={pathFor("static:book", locale)} cta={t.cta.bookTransfer} />
     </>
   );

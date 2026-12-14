@@ -14,6 +14,7 @@ export function Header({ locale, t, slugPairs }: { locale: Locale; t: Dictionary
     { href: pathFor("static:destinations", locale), label: t.nav.destinations },
     { href: pathFor("static:fleet", locale), label: t.nav.fleet },
     { href: pathFor("static:about", locale), label: t.nav.about },
+    { href: pathFor("static:guides", locale), label: t.nav.guides },
     { href: pathFor("static:faqs", locale), label: t.nav.faqs },
     { href: pathFor("static:contact", locale), label: t.nav.contact },
   ];

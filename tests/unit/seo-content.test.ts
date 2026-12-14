@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { destinations } from "@/lib/content/destinations";
-import { guides } from "@/lib/content/guides";
+import { blogPosts } from "@/lib/content/blog";
 import { staticPages } from "@/lib/content/pages";
 import { services } from "@/lib/content/services";
 import { locales } from "@/lib/i18n/locales";
@@ -13,7 +13,7 @@ for (const l of locales) {
   for (const s of services) if (serviceFlags[s.flag]) metas.push({ where: `service:${s.id}:${l}`, ...s.content[l].copy, indexable: true });
   for (const p of staticPages) metas.push({ where: `static:${p.id}:${l}`, ...p.copy[l], indexable: p.indexable });
 }
-for (const g of guides) if (g.status === "published") metas.push({ where: `guide:${g.id}`, ...g.copy, indexable: true });
+for (const p of blogPosts) for (const l of locales) { const c = p.locales[l]; if (c && p.status === "published") metas.push({ where: `blog:${p.id}:${l}`, title: c.title, description: c.description, indexable: true }); }
 
 describe("SEO content registry", () => {
   it("titles fit in search results (≤ 70 chars) and are unique", () => {

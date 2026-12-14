@@ -16,7 +16,7 @@ const en = {
     language: "Language",
     skip: "Skip to main content",
     services: "Services",
-    guides: "Travel guides",
+    guides: "Blog",
     partners: "Partners",
   },
   cta: {
@@ -175,7 +175,7 @@ const es: Dictionary = {
     language: "Idioma",
     skip: "Saltar al contenido",
     services: "Servicios",
-    guides: "Guías de viaje",
+    guides: "Blog",
     partners: "Colaboradores",
   },
   cta: {

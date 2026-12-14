@@ -4,7 +4,7 @@ import { staticPages, type StaticPageId } from "@/lib/content/pages";
 import { services, type ServiceId } from "@/lib/content/services";
 import { destinations } from "@/lib/content/destinations";
 import { legalPages, type LegalId } from "@/lib/content/legal";
-import { guides } from "@/lib/content/guides";
+import { blogPosts } from "@/lib/content/blog";
 
 /**
  * Route registry — single source of truth for every public URL.
@@ -15,7 +15,7 @@ export type RouteDef =
   | { kind: "service"; id: ServiceId }
   | { kind: "destination"; id: string }
   | { kind: "legal"; id: LegalId }
-  | { kind: "guide"; id: string }
+  | { kind: "blog"; id: string }
   | { kind: "bookConfirmation" }
   | { kind: "bookPayMock" };
 
@@ -27,7 +27,7 @@ export interface RouteEntry {
   published: boolean;
   /** Indexable = in sitemap, index,follow. */
   indexable: boolean;
-  /** Locales where this URL exists (guides are single-locale). */
+  /** Locales where this URL exists (a blog post may exist in only one locale). */
   locales: readonly Locale[];
 }
 
@@ -54,15 +54,11 @@ function build(): RouteEntry[] {
       locales,
     });
   }
-  for (const g of guides) {
-    out.push({
-      key: `guide:${g.id}`,
-      def: { kind: "guide", id: g.id },
-      slug: g.slug,
-      published: g.status === "published",
-      indexable: g.status === "published",
-      locales: [g.locale],
-    });
+  for (const p of blogPosts) {
+    const ls = locales.filter((l) => p.locales[l]);
+    const slug = Object.fromEntries(locales.map((l) => [l, p.locales[l] ? `blog/${p.locales[l]!.slug}` : `__no-${l}__/${p.id}`])) as Localized<string>;
+    const live = p.status === "published";
+    out.push({ key: `blog:${p.id}`, def: { kind: "blog", id: p.id }, slug, published: live, indexable: live, locales: ls });
   }
   out.push({ key: "bookConfirmation", def: { kind: "bookConfirmation" }, slug: { en: "book/confirmation", es: "reservar/confirmacion" }, published: true, indexable: false, locales });
   out.push({ key: "bookPayMock", def: { kind: "bookPayMock" }, slug: { en: "book/test-payment", es: "reservar/pago-prueba" }, published: true, indexable: false, locales });

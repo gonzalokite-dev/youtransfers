@@ -188,7 +188,11 @@
   .prose-yt ul { margin: 0 0 1rem; padding: 0; list-style: none; }
   .prose-yt li { position: relative; padding-left: 1.75rem; margin-bottom: 0.5rem; color: var(--color-ink-soft); }
   /* The open ring is the brand bullet (brandbook p.24) */
-  .prose-yt li::before {
+  .prose-yt ol { list-style: decimal; padding-left: 1.5rem; }
+  .prose-yt ol li { padding-left: 0.25rem; }
+  .prose-yt ol li::before { content: none; }
+  .prose-yt a { overflow-wrap: anywhere; }
+  .prose-yt ul li::before {
     content: "";
     position: absolute;
     left: 0.2rem;

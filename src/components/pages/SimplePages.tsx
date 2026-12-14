@@ -12,7 +12,6 @@ import { FaqList } from "@/components/ui/FaqList";
 import { Notice } from "@/components/ui/Notice";
 import { business, publicValue } from "@/lib/config/business";
 import { destinations } from "@/lib/content/destinations";
-import { guides } from "@/lib/content/guides";
 import { legalPages, legalPendingNotice, type LegalId } from "@/lib/content/legal";
 import { mainFaqs, staticPageById, type StaticPageId } from "@/lib/content/pages";
 import { services } from "@/lib/content/services";
@@ -215,28 +214,6 @@ export function PartnersPage({ locale }: { locale: Locale }) {
           <h2 className="text-title-2 font-bold">{es ? "Solicitud de colaboración" : "Partnership application"}</h2>
           <QuoteRequestForm locale={locale} leadType="partner" />
         </div>
-      </section>
-    </>
-  );
-}
-
-export function GuidesIndexPage({ locale }: { locale: Locale }) {
-  const { t, c, crumbs, baseLd } = useBase(locale, "guides");
-  const list = guides.filter((g) => g.locale === locale && g.status === "published");
-  return (
-    <>
-      <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.description} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
-      <section className="container-page py-12">
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {list.map((g) => (
-            <li key={g.id} className="card relative p-5">
-              <h2 className="font-display text-lg font-semibold"><Link href={pathFor(`guide:${g.id}`, locale)} className="after:absolute after:inset-0">{g.copy.h1}</Link></h2>
-              <p className="mt-2 text-sm text-ink-soft">{g.copy.description}</p>
-              <p className="mt-3 text-sm font-bold text-cobalt">{t.common.readMore} →</p>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );

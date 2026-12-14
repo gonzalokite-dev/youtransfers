@@ -1,3 +1,4 @@
+import { FromTheBlog } from "@/components/blog/FromTheBlog";
 import Link from "next/link";
 import { Clock, Route } from "lucide-react";
 import { BookingWidget } from "@/components/booking/BookingWidget";
@@ -116,6 +117,7 @@ export function DestinationPage({ locale, id }: { locale: Locale; id: string }) 
           </div>
         </section>
       )}
+      <FromTheBlog locale={locale} destination={id} />
       <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={`${pathFor("static:book", locale)}?trip=oneway&from=pmi&to=${d.placeId}`} cta={t.cta.bookTransfer} />
     </>
   );

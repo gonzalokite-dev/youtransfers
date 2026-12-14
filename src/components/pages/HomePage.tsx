@@ -1,3 +1,4 @@
+import { FromTheBlog } from "@/components/blog/FromTheBlog";
 import { BookingWidget } from "@/components/booking/BookingWidget";
 import { widgetText } from "@/components/booking/widgetText";
 import { DestinationCard } from "@/components/sections/DestinationCard";
@@ -123,6 +124,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* 11 — Final CTA */}
+      <FromTheBlog locale={locale} title={locale === "es" ? "Guías para preparar tu viaje" : "Guides to plan your trip"} bg="bg-surface-alt" />
       <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={bookPath} cta={t.cta.bookTransfer} secondary={{ href: pathFor("service:group", locale), label: t.cta.groupQuote }} />
     </>
   );

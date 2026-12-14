@@ -15,10 +15,11 @@ interface BuildArgs {
   title: string;
   description: string;
   ogImage?: string;
+  article?: { publishedTime: string; modifiedTime: string; section?: string };
 }
 
 /** Canonical, reciprocal hreflang (+x-default), robots and social metadata for one URL. */
-export function buildMetadata({ locale, routeKey, title, description, ogImage }: BuildArgs): Metadata {
+export function buildMetadata({ locale, routeKey, title, description, ogImage, article }: BuildArgs): Metadata {
   const route = getRoute(routeKey);
   const path = pathFor(routeKey, locale);
   const alternates = alternatesFor(routeKey);
@@ -36,7 +37,7 @@ export function buildMetadata({ locale, routeKey, title, description, ogImage }:
     alternates: { canonical: absoluteUrl(path), languages },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: route?.indexable ?? false },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, publishedTime: article.publishedTime, modifiedTime: article.modifiedTime, section: article.section, authors: ["youtransfers"] } : { type: "website" as const }),
       title,
       description,
       url: absoluteUrl(path),

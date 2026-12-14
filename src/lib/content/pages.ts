@@ -242,12 +242,12 @@ export const staticPages: StaticPage[] = [
   },
   {
     id: "guides",
-    slug: { en: "guides", es: "guias" },
+    slug: { en: "blog", es: "blog" },
     indexable: true,
     seo: { en: nav("Hub del contenido informacional."), es: nav("Hub del contenido informacional.") },
     copy: {
-      en: { title: "Mallorca Transfer & Travel Guides | youtransfers", description: "Practical guides on getting around Mallorca: airport transfers, taxis, buses, groups and families.", h1: "Travel and transfer guides" },
-      es: { title: "Guías de viaje y traslados en Mallorca | youtransfers", description: "Guías prácticas para moverse por Mallorca: traslados, taxis, autobuses, grupos y familias.", h1: "Guías de viaje y traslados" },
+      en: { title: "Mallorca Travel Blog: Airport, Transport & Resorts | youtransfers", description: "Practical, up-to-date guides to Palma Airport, taxis, buses, trains, ports and where to stay in Mallorca, from a local transfer company.", h1: "Mallorca travel blog" },
+      es: { title: "Blog de Mallorca: aeropuerto, transporte y zonas | youtransfers", description: "Guías prácticas y actualizadas sobre el aeropuerto de Palma, taxis, autobuses, tren, puertos y dónde alojarse en Mallorca, de una empresa local de traslados.", h1: "Blog de viajes a Mallorca" },
     },
   },
 ];
