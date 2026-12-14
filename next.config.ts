@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
   serverExternalPackages: ["@electric-sql/pglite"],
+  // SQL migrations are read from disk at runtime; make sure serverless bundles include them.
+  outputFileTracingIncludes: { "/**": ["./db/migrations/*.sql"] },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [375, 640, 768, 1024, 1280, 1536, 1920],
