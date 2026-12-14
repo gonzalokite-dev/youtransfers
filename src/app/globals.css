@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/*
+ * youtransfers design tokens — derived from the Brandbook 2026 ("Mediterráneo vivo").
+ * Proportion rule (p.19): blues 50 %, cal/white 30 %, turquoise 12 %, sun 5 %, bougainvillea 3 %.
+ * Sun and bougainvillea are accents only. Sun is never used on light backgrounds for text.
+ */
+@theme {
+  /* Brand palette (brandbook p.18) */
+  --color-deep: #062b5c; /* Azul profundo — base, dark surfaces */
+  --color-sea: #0a3b7a; /* Azul mar — ribbons, secondary surfaces */
+  --color-cobalt: #0a4da2; /* Cobalto — brand blue, buttons on light */
+  --color-turquoise: #1fb5b0; /* Turquesa — light of the ribbons */
+  --color-bougainvillea: #e6377a; /* Buganvilla — an edge or a detail */
+  --color-sun: #ffd23f; /* Sol — accent on blue */
+  --color-cal: #faf7f0; /* Cal — whitewashed walls, light background */
+
+  /* Neutrals (blue-tinted, built from Azul profundo) */
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #3d4f68;
+  --color-ink-muted: #5b6b82; /* 5.3:1 on cal */
+  --color-line: #e3ddd0;
+  --color-line-strong: #cfc7b6;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3efe5;
+  --color-deep-2: #0d356b; /* raised surface on deep */
+
+  /* Semantic */
+  --color-success: #0e7a5f;
+  --color-success-bg: #e6f5f0;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fff4d6;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-info: #0a4da2;
+  --color-info-bg: #e8f0fb;
+  --color-turquoise-ink: #0b6f6b; /* turquoise for text on light: 5.6:1 on white */
+
+  /* Typography (brandbook p.20–21): Outfit for display, Manrope for everything else */
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.05;
+  --text-title-1: 2.25rem;
+  --text-title-1--line-height: 1.12;
+  --text-title-2: 1.75rem;
+  --text-title-2--line-height: 1.2;
+  --text-lema: 1.25rem;
+  --text-lema--line-height: 1.2;
+  --text-dato: 0.8125rem;
+  --text-dato--line-height: 1.38;
+
+  /* Radius: friendly but restrained */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgb(6 43 92 / 0.06), 0 4px 16px rgb(6 43 92 / 0.06);
+  --shadow-float: 0 2px 6px rgb(6 43 92 / 0.08), 0 18px 48px rgb(6 43 92 / 0.18);
+
+  --breakpoint-xs: 23.4375rem; /* 375px */
+  --container-content: 72rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-cal);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-deep);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+
+  /* Visible, consistent focus (WCAG 2.2 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sun);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--container-content);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-page { padding-inline: 1.5rem; }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--color-cobalt); color: #fff; }
+  .btn-primary:hover { background: var(--color-sea); }
+  .btn-accent { background: var(--color-sun); color: var(--color-deep); }
+  .btn-accent:hover { background: #ffdc66; }
+  .btn-secondary { background: transparent; color: var(--color-cobalt); border: 1.5px solid var(--color-cobalt); }
+  .btn-secondary:hover { background: var(--color-info-bg); }
+  .btn-ghost-light { background: transparent; color: #fff; border: 1.5px solid rgb(255 255 255 / 0.5); }
+  .btn-ghost-light:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+  .btn-lg { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1rem; }
+
+  /* Form controls */
+  .field-label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-soft); margin-bottom: 0.25rem; }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1rem; /* avoids iOS zoom */
+  }
+  .field:hover { border-color: var(--color-ink-muted); }
+  .field:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 0; border-color: var(--color-cobalt); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field-error { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--color-danger); font-weight: 600; }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cobalt);
+  }
+
+  /* Long-form content */
+  .prose-yt h2 { font-size: 1.5rem; line-height: 1.2; margin: 2rem 0 0.75rem; font-weight: 700; }
+  .prose-yt h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; font-weight: 600; }
+  .prose-yt p { margin: 0 0 1rem; color: var(--color-ink-soft); }
+  .prose-yt ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .prose-yt li { position: relative; padding-left: 1.75rem; margin-bottom: 0.5rem; color: var(--color-ink-soft); }
+  /* The open ring is the brand bullet (brandbook p.24) */
+  .prose-yt li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.4rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: url("/images/brand/anillo-cobalto.svg") center / contain no-repeat;
+  }
+}
