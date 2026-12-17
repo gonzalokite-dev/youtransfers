@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   applicationName: "youtransfers",
   formatDetection: { telephone: false },
   manifest: "/manifest.webmanifest",
+  // Google Search Console "HTML tag" verification (only the content value, not the whole tag).
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
