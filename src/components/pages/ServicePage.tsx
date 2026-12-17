@@ -1,7 +1,5 @@
 import { FromTheBlog } from "@/components/blog/FromTheBlog";
 import Link from "next/link";
-import { BookingWidget } from "@/components/booking/BookingWidget";
-import { widgetText } from "@/components/booking/widgetText";
 import { ContentSections } from "@/components/sections/ContentSections";
 import { DestinationCard } from "@/components/sections/DestinationCard";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -9,11 +7,10 @@ import { Hero } from "@/components/sections/Hero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FaqList } from "@/components/ui/FaqList";
-import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { destinations } from "@/lib/content/destinations";
 import { serviceById, type ServiceId } from "@/lib/content/services";
-import { placeToLocation } from "@/lib/geo/client-places";
-import { mapsProviderConfigured } from "@/lib/geo/provider";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
+import { photoForRoute } from "@/lib/content/photos";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { pathFor } from "@/lib/i18n/routes";
@@ -42,15 +39,8 @@ export function ServicePage({ locale, id }: { locale: Locale; id: ServiceId }) {
   return (
     <>
       <JsonLd data={graph(...ld)} />
-      <Hero compact title={c.copy.h1} sub={c.copy.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
-        {s.primaryAction === "booking" ? (
-          <BookingWidget locale={locale} bookPath={pathFor("static:book", locale)} text={widgetText(t, locale)} initialFrom={id === "airport" ? placeToLocation("pmi") : undefined} remotePlaces={mapsProviderConfigured()} pageType={`service_${id}`} />
-        ) : (
-          <div className="flex flex-wrap gap-3">
-            <a href="#quote" className="btn btn-accent btn-lg">{t.cta.groupQuote}</a>
-            <Link href={pathFor("static:book", locale)} className="btn btn-ghost-light btn-lg">{t.cta.getPrice}</Link>
-          </div>
-        )}
+      <Hero compact title={c.copy.h1} sub={c.copy.answer} photo={photoForRoute(`service:${id}`)} locale={locale} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
+        <WhatsAppButton locale={locale} topic={{ service: s.card[locale].title }} label={s.primaryAction === "quote" ? t.cta.groupQuote : undefined} place="service_hero" />
       </Hero>
 
       <div className="container-page grid gap-12 py-12 lg:grid-cols-[1fr_20rem]">
@@ -76,22 +66,13 @@ export function ServicePage({ locale, id }: { locale: Locale; id: ServiceId }) {
         </aside>
       </div>
 
-      {s.primaryAction === "quote" && (
-        <section id="quote" className="scroll-mt-20 bg-white py-14">
-          <div className="container-page max-w-3xl">
-            <h2 className="text-title-2 font-bold">{t.cta.groupQuote}</h2>
-            <QuoteRequestForm locale={locale} leadType={id} />
-          </div>
-        </section>
-      )}
-
       {showRoutes && (
         <section className="bg-surface-alt py-14" aria-labelledby="svc-routes">
           <div className="container-page">
             <h2 id="svc-routes" className="mb-6 text-title-2 font-bold">{t.home.destinationsTitle}</h2>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {destinations.filter((d) => d.priority === 1).map((d, i) => (
-                <DestinationCard key={d.id} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
+                <DestinationCard key={d.id} photo={photoForRoute(`destination:${d.id}`)} locale={locale} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
               ))}
             </ul>
           </div>
@@ -99,7 +80,7 @@ export function ServicePage({ locale, id }: { locale: Locale; id: ServiceId }) {
       )}
 
       <FromTheBlog locale={locale} service={id} />
-      <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={pathFor("static:book", locale)} cta={t.cta.bookTransfer} />
+      <FinalCta title={t.home.finalTitle} text={t.home.finalText} locale={locale} topic={{ service: s.card[locale].title }} />
     </>
   );
 }

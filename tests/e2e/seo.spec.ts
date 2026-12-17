@@ -38,7 +38,7 @@ test("no analytics tags are loaded before consent", async ({ page }) => {
 });
 
 test("no horizontal overflow on key pages", async ({ page }) => {
-  for (const path of ["/en/", "/en/palma-airport-to-alcudia/", "/es/traslados-aeropuerto-palma/", "/en/book/", "/es/flota/", "/en/blog/", "/en/blog/taxi-from-palma-airport/", "/es/blog/donde-alojarse-en-mallorca/", "/en/blog/where-to-stay-in-mallorca/"]) {
+  for (const path of ["/en/", "/en/palma-airport-to-alcudia/", "/es/traslados-aeropuerto-palma/", "/en/contact/", "/es/flota/", "/en/blog/", "/en/blog/taxi-from-palma-airport/", "/es/blog/donde-alojarse-en-mallorca/", "/en/blog/where-to-stay-in-mallorca/"]) {
     await page.goto(path);
     const [sw, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, path).toBeLessThanOrEqual(vw);
@@ -90,4 +90,16 @@ test("mobile menu shows services and destinations groups", async ({ page, isMobi
   const menu = page.getByRole("navigation", { name: "Mobile" });
   await menu.getByText("Destinos", { exact: true }).click();
   await expect(menu.getByRole("link", { name: /Aeropuerto a Alc[uú]dia/ })).toBeVisible();
+});
+
+test("booking engine is off: no date pickers, booking URLs redirect, sitemap and robots respond", async ({ page, request }) => {
+  for (const path of ["/en/", "/es/", "/en/palma-airport-to-alcudia/", "/es/traslados-aeropuerto-palma/", "/en/contact/"]) {
+    await page.goto(path);
+    await expect(page.locator('input[type="date"], input[type="time"]'), path).toHaveCount(0);
+  }
+  await page.goto("/es/reservar/");
+  await expect(page).toHaveURL(/\/es\/$/);
+  expect((await request.post("/api/quote/", { data: {} })).status()).toBe(404);
+  expect((await request.get("/sitemap.xml")).status()).toBe(200);
+  expect((await request.get("/robots.txt")).status()).toBe(200);
 });

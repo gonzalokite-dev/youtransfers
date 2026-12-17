@@ -5,6 +5,7 @@ import { services, type ServiceId } from "@/lib/content/services";
 import { destinations } from "@/lib/content/destinations";
 import { legalPages, type LegalId } from "@/lib/content/legal";
 import { blogPosts } from "@/lib/content/blog";
+import { bookingEngineEnabled } from "@/lib/config/features";
 
 /**
  * Route registry — single source of truth for every public URL.
@@ -34,7 +35,7 @@ export interface RouteEntry {
 function build(): RouteEntry[] {
   const out: RouteEntry[] = [];
   for (const p of staticPages) {
-    out.push({ key: `static:${p.id}`, def: { kind: "static", id: p.id }, slug: p.slug, published: true, indexable: p.indexable, locales });
+    out.push({ key: `static:${p.id}`, def: { kind: "static", id: p.id }, slug: p.slug, published: bookingEngineEnabled || (p.id !== "book" && p.id !== "manage"), indexable: p.indexable, locales });
   }
   for (const s of services) {
     const live = serviceFlags[s.flag];
@@ -60,8 +61,8 @@ function build(): RouteEntry[] {
     const live = p.status === "published";
     out.push({ key: `blog:${p.id}`, def: { kind: "blog", id: p.id }, slug, published: live, indexable: live, locales: ls });
   }
-  out.push({ key: "bookConfirmation", def: { kind: "bookConfirmation" }, slug: { en: "book/confirmation", es: "reservar/confirmacion" }, published: true, indexable: false, locales });
-  out.push({ key: "bookPayMock", def: { kind: "bookPayMock" }, slug: { en: "book/test-payment", es: "reservar/pago-prueba" }, published: true, indexable: false, locales });
+  out.push({ key: "bookConfirmation", def: { kind: "bookConfirmation" }, slug: { en: "book/confirmation", es: "reservar/confirmacion" }, published: bookingEngineEnabled, indexable: false, locales });
+  out.push({ key: "bookPayMock", def: { kind: "bookPayMock" }, slug: { en: "book/test-payment", es: "reservar/pago-prueba" }, published: bookingEngineEnabled, indexable: false, locales });
   return out;
 }
 

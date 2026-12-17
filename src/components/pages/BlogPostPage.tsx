@@ -13,6 +13,8 @@ import { Ring } from "@/components/ui/Logo";
 import { blogPostById, clusterLabels, readingMinutes } from "@/lib/content/blog";
 import { destinationById } from "@/lib/content/destinations";
 import { serviceById } from "@/lib/content/services";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
+import { photoForRoute } from "@/lib/content/photos";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { isPublished, pathFor } from "@/lib/i18n/routes";
@@ -20,14 +22,9 @@ import { articleLd, breadcrumbLd, faqLd, graph, organizationLd, webPageLd } from
 import { absoluteUrl } from "@/lib/seo/metadata";
 
 const copy = {
-  en: { updated: "Updated", toc: "In this guide", faq: "Frequently asked questions", sources: "Sources", accessed: "accessed", routes: "Transfers mentioned in this guide", related: "Keep reading", sideTitle: "Get a fixed price", sideText: "Price per vehicle, shown before you enter any personal details.", sideButton: "See prices and availability", services: "Our services", by: "youtransfers editorial team", reviewed: "Facts checked against the sources listed below." },
-  es: { updated: "Actualizado", toc: "En esta guía", faq: "Preguntas frecuentes", sources: "Fuentes", accessed: "consultado", routes: "Traslados mencionados en esta guía", related: "Sigue leyendo", sideTitle: "Consulta tu precio cerrado", sideText: "Precio por vehículo, visible antes de dar datos personales.", sideButton: "Ver precio y disponibilidad", services: "Nuestros servicios", by: "Equipo editorial de youtransfers", reviewed: "Datos comprobados con las fuentes indicadas al final." },
+  en: { updated: "Updated", toc: "In this guide", faq: "Frequently asked questions", sources: "Sources", accessed: "accessed", routes: "Transfers mentioned in this guide", related: "Keep reading", sideTitle: "Book on WhatsApp", sideText: "Tell us your route and day and we confirm a fixed price per vehicle.", services: "Our services", by: "youtransfers editorial team", reviewed: "Facts checked against the sources listed below." },
+  es: { updated: "Actualizado", toc: "En esta guía", faq: "Preguntas frecuentes", sources: "Fuentes", accessed: "consultado", routes: "Traslados mencionados en esta guía", related: "Sigue leyendo", sideTitle: "Reserva por WhatsApp", sideText: "Dinos tu ruta y el día y te confirmamos el precio cerrado por vehículo.", services: "Nuestros servicios", by: "Equipo editorial de youtransfers", reviewed: "Datos comprobados con las fuentes indicadas al final." },
 };
-
-export function bookHref(locale: Locale, booking?: { from?: string; to?: string }) {
-  const q = new URLSearchParams({ trip: "oneway", ...(booking?.from ? { from: booking.from } : {}), ...(booking?.to ? { to: booking.to } : {}) });
-  return `${pathFor("static:book", locale)}?${q.toString()}`;
-}
 
 export function BlogPostPage({ locale, id }: { locale: Locale; id: string }) {
   const t = getDictionary(locale);
@@ -54,12 +51,13 @@ export function BlogPostPage({ locale, id }: { locale: Locale; id: string }) {
     articleLd({ url, headline: c.h1, description: c.description, datePublished: post.datePublished, dateModified: post.dateModified, locale, type: "BlogPosting", section: clusterLabels[post.cluster][locale], keywords: [c.seo.primaryKeyword, ...c.seo.secondaryKeywords.slice(0, 6)], wordCount: minutes * 220 }),
     ...(c.faqs.length ? [faqLd(url, c.faqs)] : []),
   );
-  const book = bookHref(locale, post.booking);
+  const bookTo = post.booking?.to;
+  const topic = { destination: bookTo ? [...destinationById.values()].find((d) => d.placeId === bookTo)?.copy[locale].name : undefined };
 
   return (
     <>
       <JsonLd data={ld} />
-      <Hero compact eyebrow={clusterLabels[post.cluster][locale]} title={c.h1} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
+      <Hero compact eyebrow={clusterLabels[post.cluster][locale]} title={c.h1} photo={photoForRoute(`blog:${id}`)} locale={locale} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
         <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/85">
           <span className="inline-flex items-center gap-1.5"><CalendarDays size={15} aria-hidden="true" />{k.updated} <time dateTime={post.dateModified}>{fmt(post.dateModified)}</time></span>
           <span className="inline-flex items-center gap-1.5"><Clock size={15} aria-hidden="true" />{minutes} min</span>
@@ -111,7 +109,7 @@ export function BlogPostPage({ locale, id }: { locale: Locale; id: string }) {
           <div className="on-dark rounded-[var(--radius-lg)] bg-deep p-5 text-white">
             <div className="flex items-center gap-2"><Ring color="sol" size={18} /><p className="font-display text-lg font-semibold text-white">{k.sideTitle}</p></div>
             <p className="mt-1 text-sm text-white/85">{k.sideText}</p>
-            <Link href={book} className="btn btn-accent mt-4 w-full" data-track="blog_sidebar_cta">{k.sideButton}</Link>
+            <WhatsAppButton locale={locale} topic={topic} className="btn btn-accent mt-4 w-full" place="blog_sidebar" />
           </div>
           {services.length > 0 && (
             <nav aria-labelledby="side-services" className="card p-5">
@@ -130,7 +128,7 @@ export function BlogPostPage({ locale, id }: { locale: Locale; id: string }) {
             <h2 id="post-routes" className="mb-6 text-title-2 font-bold">{k.routes}</h2>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {routes.slice(0, 8).map((d, i) => (
-                <DestinationCard key={d.id} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
+                <DestinationCard key={d.id} photo={photoForRoute(`destination:${d.id}`)} locale={locale} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
               ))}
             </ul>
           </div>
@@ -146,7 +144,7 @@ export function BlogPostPage({ locale, id }: { locale: Locale; id: string }) {
         </section>
       )}
 
-      <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={book} cta={t.cta.getPrice} secondary={{ href: pathFor("service:airport", locale), label: t.nav.airport }} />
+      <FinalCta title={t.home.finalTitle} text={t.home.finalText} locale={locale} topic={topic} secondary={{ href: pathFor("service:airport", locale), label: t.nav.airport }} />
     </>
   );
 }

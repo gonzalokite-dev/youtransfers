@@ -44,7 +44,7 @@ export function buildMetadata({ locale, routeKey, title, description, ogImage, a
       siteName: "youtransfers",
       locale: localeMeta[locale].ogLocale,
       alternateLocale: route?.locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
-      images: [{ url: image, width: 1200, height: 630, alt: "youtransfers" }],
+      images: [{ url: image, alt: title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

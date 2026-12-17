@@ -62,7 +62,7 @@ export const airportToPalmaCentre: BlogPost = {
           blocks: [
             { type: "p", text: "With a pre-booked transfer the driver tracks your flight, waits in arrivals and takes you to the closest point a vehicle can reach. Central Palma has narrow streets and restricted-access areas, so giving your exact address when booking helps us plan the drop-off and tell you where you will be set down." },
             { type: "p", text: "It is especially useful if you arrive late at night, travel with children, or are staying in a rented apartment where you need to meet the owner at a set time. See [Palma Airport to Palma transfers](@destination:palma) or our [hotel and villa transfers](@service:hotelVilla)." },
-            { type: "cta", title: "Transfer to central Palma", text: "Fixed price for the vehicle, shown before you enter any personal details.", button: "See my price", href: "@book?from=pmi&to=palma" },
+            { type: "cta", title: "Transfer to central Palma", text: "Fixed price for the vehicle, confirmed on WhatsApp before you book.", button: "See my price", href: "@book?from=pmi&to=palma" },
           ],
         },
         {
@@ -155,7 +155,7 @@ export const airportToPalmaCentre: BlogPost = {
           blocks: [
             { type: "p", text: "Con un traslado reservado, el conductor sigue tu vuelo, te espera en llegadas y te deja en el punto más cercano al que puede acceder un vehículo. El centro de Palma tiene calles estrechas y zonas de acceso restringido, así que indicar la dirección exacta al reservar nos permite planificar la llegada y decirte dónde te dejaremos." },
             { type: "p", text: "Es especialmente útil si llegas de noche, viajas con niños o tienes que encontrarte con el propietario del apartamento a una hora concreta. Mira el [traslado del aeropuerto al centro de Palma](@destination:palma) o los [traslados a hoteles y villas](@service:hotelVilla)." },
-            { type: "cta", title: "Traslado al centro de Palma", text: "Precio cerrado por vehículo, visible antes de dar datos personales.", button: "Consultar precio", href: "@book?from=pmi&to=palma" },
+            { type: "cta", title: "Traslado al centro de Palma", text: "Precio cerrado por vehículo, confirmado por WhatsApp antes de reservar.", button: "Consultar precio", href: "@book?from=pmi&to=palma" },
           ],
         },
         {

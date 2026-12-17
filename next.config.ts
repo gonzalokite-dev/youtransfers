@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { bookingEngineEnabled } from "./src/lib/config/features";
 
 /**
  * Notes
@@ -33,6 +34,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    // Temporary (307) while the booking engine is off: these URLs come back with it.
+    if (bookingEngineEnabled) return [];
+    return ["/en/book", "/en/manage-booking", "/es/reservar", "/es/gestionar-reserva"].map((path) => ({
+      source: `${path}/:rest*`,
+      destination: path.startsWith("/es") ? "/es/" : "/en/",
+      permanent: false,
+    }));
   },
   async headers() {
     return [

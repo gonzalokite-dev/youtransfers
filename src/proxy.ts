@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { bookingEngineEnabled } from "@/lib/config/features";
 
 const LOCALES = ["en", "es"] as const;
 
@@ -8,6 +9,10 @@ const LOCALES = ["en", "es"] as const;
  * get /en/. Every other URL is untouched.
  */
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    // Booking endpoints are closed while the engine is off (/api/leads is not matched).
+    return bookingEngineEnabled ? NextResponse.next() : NextResponse.json({ error: "not_found" }, { status: 404 });
+  }
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
   let locale: (typeof LOCALES)[number] = "en";
   if (cookie && (LOCALES as readonly string[]).includes(cookie)) {
@@ -31,4 +36,4 @@ export function proxy(request: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/"] };
+export const config = { matcher: ["/", "/api/(bookings|quote|places|manage|payments|webhooks)/:path*"] };

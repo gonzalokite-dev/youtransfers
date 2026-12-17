@@ -1,6 +1,4 @@
 import { FromTheBlog } from "@/components/blog/FromTheBlog";
-import { BookingWidget } from "@/components/booking/BookingWidget";
-import { widgetText } from "@/components/booking/widgetText";
 import { DestinationCard } from "@/components/sections/DestinationCard";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { FleetSection } from "@/components/sections/FleetSection";
@@ -15,13 +13,13 @@ import { Ring } from "@/components/ui/Logo";
 import { destinations } from "@/lib/content/destinations";
 import { mainFaqs, staticPageById } from "@/lib/content/pages";
 import { services } from "@/lib/content/services";
-import { placeToLocation } from "@/lib/geo/client-places";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
+import { photoForRoute } from "@/lib/content/photos";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { isPublished, pathFor } from "@/lib/i18n/routes";
 import { faqLd, graph, organizationLd, webPageLd, websiteLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/seo/metadata";
-import { mapsProviderConfigured } from "@/lib/geo/provider";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -29,16 +27,18 @@ export function HomePage({ locale }: { locale: Locale }) {
   const url = absoluteUrl(pathFor("static:home", locale));
   const homeDest = destinations.filter((d) => d.homeCard);
   const liveServices = services.filter((s) => isPublished(`service:${s.id}`));
-  const bookPath = pathFor("static:book", locale);
   const faqs = mainFaqs[locale];
 
   return (
     <>
       <JsonLd data={graph(organizationLd(), websiteLd(), webPageLd({ url, name: page.copy[locale].title, description: page.copy[locale].description, locale }), faqLd(url, faqs))} />
 
-      {/* 2 — Hero with integrated booking engine (visible in the first screen on mobile) */}
-      <Hero eyebrow={t.home.eyebrow} title={t.home.h1} sub={t.home.sub}>
-        <BookingWidget locale={locale} bookPath={bookPath} text={widgetText(t, locale)} initialFrom={placeToLocation("pmi")} remotePlaces={mapsProviderConfigured()} pageType="home" />
+      {/* 2 — Hero with WhatsApp booking (visible in the first screen on mobile) */}
+      <Hero eyebrow={t.home.eyebrow} title={t.home.h1} sub={t.home.sub} photo={photoForRoute("static:home")} locale={locale}>
+        <div className="flex flex-wrap gap-3">
+          <WhatsAppButton locale={locale} place="home_hero" />
+          <a href={pathFor("static:destinations", locale)} className="btn btn-ghost-light btn-lg">{t.cta.exploreDestinations}</a>
+        </div>
       </Hero>
       <Promises items={t.home.promises} />
 
@@ -66,7 +66,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <SectionHeading id="dest-title" title={t.home.destinationsTitle} sub={t.home.destinationsSub} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {homeDest.map((d, i) => (
-              <DestinationCard key={d.id} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
+              <DestinationCard key={d.id} photo={photoForRoute(`destination:${d.id}`)} locale={locale} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
             ))}
           </ul>
           <p className="mt-8">
@@ -125,7 +125,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       {/* 11 — Final CTA */}
       <FromTheBlog locale={locale} title={locale === "es" ? "Guías para preparar tu viaje" : "Guides to plan your trip"} bg="bg-surface-alt" />
-      <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={bookPath} cta={t.cta.bookTransfer} secondary={{ href: pathFor("service:group", locale), label: t.cta.groupQuote }} />
+      <FinalCta title={t.home.finalTitle} text={t.home.finalText} locale={locale} secondary={{ href: pathFor("service:group", locale), label: t.cta.groupQuote }} />
     </>
   );
 }

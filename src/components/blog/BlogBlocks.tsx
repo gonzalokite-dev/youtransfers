@@ -4,6 +4,9 @@ import type { Block } from "@/lib/content/blog/types";
 import { resolveHref } from "@/lib/content/blog/links";
 import type { Locale } from "@/lib/i18n/locales";
 import { RichText } from "./RichText";
+import { WhatsAppIcon } from "@/components/whatsapp/WhatsApp";
+import { bookingEngineEnabled } from "@/lib/config/features";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
 const tones = {
   info: { Icon: Info, cls: "border-cobalt bg-info-bg" },
@@ -63,7 +66,11 @@ export function BlogBlocks({ blocks, locale }: { blocks: Block[]; locale: Locale
               <aside key={i} className="not-prose on-dark my-8 rounded-[var(--radius-lg)] bg-deep p-6 text-white">
                 <p className="font-display text-xl font-semibold text-white">{b.title}</p>
                 <p className="mt-1 text-sm text-white/90">{b.text}</p>
-                <Link href={href} className="btn btn-accent mt-4" data-track="blog_cta">{b.button}</Link>
+                {!bookingEngineEnabled && b.href.startsWith("@book") ? (
+                  <a href={href} className="btn btn-accent mt-4 gap-2" data-track="whatsapp_click" data-place="blog_cta" rel="noopener"><WhatsAppIcon />{getDictionary(locale).cta.book}</a>
+                ) : (
+                  <Link href={href} className="btn btn-accent mt-4" data-track="blog_cta">{b.button}</Link>
+                )}
               </aside>
             );
           }

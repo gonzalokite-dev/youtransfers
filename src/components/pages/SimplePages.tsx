@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { BookingWidget } from "@/components/booking/BookingWidget";
-import { widgetText } from "@/components/booking/widgetText";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { DestinationCard } from "@/components/sections/DestinationCard";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -15,8 +13,9 @@ import { destinations } from "@/lib/content/destinations";
 import { legalPages, legalPendingNotice, type LegalId } from "@/lib/content/legal";
 import { mainFaqs, staticPageById, type StaticPageId } from "@/lib/content/pages";
 import { services } from "@/lib/content/services";
-import { placeToLocation } from "@/lib/geo/client-places";
-import { mapsProviderConfigured } from "@/lib/geo/provider";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
+import { photoForRoute, photos } from "@/lib/content/photos";
+import { whatsappHref } from "@/lib/whatsapp";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { isPublished, pathFor } from "@/lib/i18n/routes";
@@ -46,9 +45,9 @@ export function FleetPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <Hero compact title={c.h1} sub={c.answer} photo={photoForRoute("static:fleet")} locale={locale} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
       <section className="container-page py-12"><FleetSection locale={locale} t={t} headingLevel={2} /></section>
-      <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={pathFor("static:book", locale)} cta={t.cta.getPrice} secondary={{ href: pathFor("service:group", locale), label: t.cta.groupQuote }} />
+      <FinalCta title={t.home.finalTitle} text={t.home.finalText} locale={locale} secondary={{ href: pathFor("service:group", locale), label: t.cta.groupQuote }} />
     </>
   );
 }
@@ -58,13 +57,13 @@ export function DestinationsIndexPage({ locale }: { locale: Locale }) {
   const p1 = destinations.filter((d) => d.priority === 1);
   const p2 = destinations.filter((d) => d.priority === 2);
   const card = (d: (typeof destinations)[number], i: number) => (
-    <DestinationCard key={d.id} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
+    <DestinationCard key={d.id} photo={photoForRoute(`destination:${d.id}`)} locale={locale} index={i} href={pathFor(`destination:${d.id}`, locale)} name={d.copy[locale].name} text={d.copy[locale].cardText} km={d.approxKm} minutes={d.approxMinutes} approx={t.common.approx} cta={t.cta.seeRoute} />
   );
   return (
     <>
       <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
-        <BookingWidget locale={locale} bookPath={pathFor("static:book", locale)} text={widgetText(t, locale)} initialFrom={placeToLocation("pmi")} remotePlaces={mapsProviderConfigured()} pageType="destinations" />
+      <Hero compact title={c.h1} sub={c.answer} photo={photoForRoute("static:destinations")} locale={locale} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
+        <WhatsAppButton locale={locale} place="destinations_hero" />
       </Hero>
       <section className="container-page py-12">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{p1.map(card)}</ul>
@@ -87,13 +86,13 @@ export function AboutPage({ locale }: { locale: Locale }) {
     [es ? "Dónde opera" : "Where it operates", es ? "En toda la isla de Mallorca (Islas Baleares, España), con recogidas en el aeropuerto de Palma (PMI), puertos, hoteles, villas y direcciones particulares." : "Across the island of Mallorca (Balearic Islands, Spain), with pickups at Palma de Mallorca Airport (PMI), ports, hotels, villas and private addresses."],
     [es ? "Servicios" : "Services", live.map((s) => s.card[locale].title).join(" · ")],
     [es ? "Para quién" : "Who it is for", es ? "Familias y parejas, grupos y eventos, viajeros de empresa y colaboradores (hoteles, agencias, gestores de villas)." : "Families and couples, groups and events, business travellers and partners (hotels, agencies, villa managers)."],
-    [es ? "Cómo se reserva" : "How to book", es ? "Online, con precio cerrado por vehículo antes de dar datos personales, o mediante solicitud de presupuesto para grupos." : "Online, with a fixed price per vehicle shown before any personal details, or by quote request for groups."],
+    [es ? "Cómo se reserva" : "How to book", es ? "Por WhatsApp: nos dices recogida, destino, día y pasajeros y te confirmamos el precio cerrado por vehículo." : "On WhatsApp: tell us your pickup, destination, day and passengers and we confirm a fixed price per vehicle."],
     [es ? "Vehículos" : "Vehicles", es ? "Flota propia de minibuses con conductor profesional." : "Own fleet of minibuses with professional drivers."],
   ];
   return (
     <>
       <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <Hero compact photo={photoForRoute("static:about")} locale={locale} title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
       <section className="container-page grid gap-10 py-12 lg:grid-cols-[1fr_22rem]">
         <div className="prose-yt max-w-3xl">
           <h2>{t.home.whyTitle}</h2>
@@ -139,14 +138,14 @@ export function FaqsPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(...baseLd.slice(0, 1), baseLd[2], faqLd(url, faqs))} />
-      <Hero compact title={c.h1} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <Hero compact photo={photoForRoute("static:faqs")} locale={locale} title={c.h1} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
       <section className="container-page max-w-3xl py-12">
         <FaqList faqs={faqs} headingLevel={2} />
         <p className="mt-8 text-ink-soft">
           <Link href={pathFor("static:contact", locale)} className="font-bold text-cobalt underline">{t.cta.contact}</Link>
         </p>
       </section>
-      <FinalCta title={t.home.finalTitle} text={t.home.finalText} href={pathFor("static:book", locale)} cta={t.cta.getPrice} />
+      <FinalCta title={t.home.finalTitle} text={t.home.finalText} locale={locale} />
     </>
   );
 }
@@ -161,18 +160,19 @@ export function ContactPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.description} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <Hero compact photo={photoForRoute("static:contact")} locale={locale} title={c.h1} sub={c.description} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
       <section className="container-page grid gap-10 py-12 lg:grid-cols-[20rem_1fr]">
         <aside className="card h-fit p-5">
           <h2 className="font-display text-lg font-semibold">{t.footer.contact}</h2>
           <dl className="mt-3 space-y-3 text-sm">
             {phone && <div><dt className="text-ink-muted">{es ? "Teléfono" : "Phone"}</dt><dd><a href={`tel:${phone}`} data-track="phone_click" className="font-semibold text-cobalt">{phone}</a></dd></div>}
-            {whatsapp && <div><dt className="text-ink-muted">WhatsApp</dt><dd><a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} data-track="whatsapp_click" className="font-semibold text-cobalt" rel="noopener">{whatsapp}</a></dd></div>}
+            {whatsapp && <div><dt className="text-ink-muted">WhatsApp</dt><dd><a href={whatsappHref(locale)} data-track="whatsapp_click" className="font-semibold text-cobalt" rel="noopener">{whatsapp}</a></dd></div>}
             {email && <div><dt className="text-ink-muted">Email</dt><dd><a href={`mailto:${email}`} data-track="email_click" className="font-semibold text-cobalt">{email}</a></dd></div>}
             {hours && <div><dt className="text-ink-muted">{es ? "Horario" : "Opening hours"}</dt><dd>{hours}</dd></div>}
             <div><dt className="text-ink-muted">{es ? "Área de servicio" : "Service area"}</dt><dd>{es ? "Toda Mallorca" : "All of Mallorca"}</dd></div>
           </dl>
           {!phone && !email && <div className="mt-4"><Notice tone="info">{t.footer.contactPending}</Notice></div>}
+          <WhatsAppButton locale={locale} className="btn btn-primary mt-4 w-full" place="contact" />
         </aside>
         <div>
           <h2 className="text-title-2 font-bold">{es ? "Escríbenos" : "Send us a message"}</h2>
@@ -195,7 +195,7 @@ export function PartnersPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(...baseLd)} />
-      <Hero compact title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
+      <Hero compact photo={photoForRoute("static:partners")} locale={locale} title={c.h1} sub={c.answer} breadcrumbs={<Breadcrumbs items={crumbs} dark />}>
         <a href="#apply" className="btn btn-accent btn-lg">{es ? "Solicitar colaboración" : "Apply to partner"}</a>
       </Hero>
       <section className="container-page grid gap-10 py-12 md:grid-cols-2">
@@ -234,7 +234,21 @@ export function LegalPageView({ locale, id }: { locale: Locale; id: LegalId }) {
   );
 }
 
-export function BookingFallbackWidget({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale);
-  return <BookingWidget locale={locale} bookPath={pathFor("static:book", locale)} text={widgetText(t, locale)} initialFrom={placeToLocation("pmi")} remotePlaces={mapsProviderConfigured()} pageType="book" />;
+export function CreditsPage({ locale }: { locale: Locale }) {
+  const { c, crumbs } = useBase(locale, "credits");
+  return (
+    <>
+      <Hero compact title={c.h1} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <section className="container-page max-w-3xl py-12">
+        <ul className="space-y-3 text-sm text-ink-soft">
+          {Object.values(photos).map((p) => (
+            <li key={p.src}>
+              {p.alt[locale]} — {p.author} · <a href={p.licenseUrl || p.page} rel="noopener nofollow" className="underline">{p.license}</a> · <a href={p.page} rel="noopener nofollow" className="underline">Wikimedia Commons</a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-ink-muted">{locale === "es" ? "Fotografías recortadas, redimensionadas y convertidas a WebP." : "Photos cropped, resized and converted to WebP."}</p>
+      </section>
+    </>
+  );
 }

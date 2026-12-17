@@ -118,7 +118,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "How much is a transfer from Palma Airport to Alcudia?",
-            a: "The price depends on the vehicle, the number of passengers and the date. Enter your journey in the booking form to see the total price for your vehicle before you give any personal details.",
+            a: "The price depends on the vehicle, the number of passengers and the date. Send us your journey on WhatsApp and we reply with the total price for your vehicle.",
           },
           {
             q: "Do you drop off in Port d'Alcudia and Playa de Muro too?",
@@ -153,7 +153,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "¿Cuánto cuesta el traslado del aeropuerto de Palma a Alcúdia?",
-            a: "Depende del vehículo, del número de pasajeros y de la fecha. Introduce tu trayecto en el formulario y verás el precio total del vehículo antes de dar tus datos personales.",
+            a: "Depende del vehículo, del número de pasajeros y de la fecha. Envíanos tu trayecto por WhatsApp y te respondemos con el precio total del vehículo.",
           },
           {
             q: "¿Lleváis también a Port d'Alcúdia y Playa de Muro?",
@@ -195,7 +195,7 @@ export const destinations: Destination[] = [
         name: "Magaluf",
         title: "Palma Airport to Magaluf Transfer | Fixed Price | youtransfers",
         description:
-          "Private transfer from Palma Airport to Magaluf: about 26 km, around 25 minutes. See your fixed price per vehicle instantly. Minibuses for families and groups.",
+          "Private transfer from Palma Airport to Magaluf: about 26 km, around 25 minutes. Book on WhatsApp at a fixed price per vehicle. Minibuses for families and groups.",
         h1: "Private Transfers from Palma Airport to Magaluf",
         answer:
           "A private transfer from Palma de Mallorca Airport (PMI) to Magaluf covers about 26 km and usually takes around 25 minutes along the Ma-1 motorway. With youtransfers you see the fixed price for your whole vehicle before booking, with no per-person charges.",
@@ -217,11 +217,11 @@ export const destinations: Destination[] = [
           },
           {
             q: "How much is a taxi or transfer from Palma Airport to Magaluf?",
-            a: "With youtransfers the price is per vehicle and fixed when you book. Enter your date and number of passengers in the form above to see the exact total.",
+            a: "With youtransfers the price is per vehicle and fixed when you book. Send us your date and number of passengers on WhatsApp to get the exact total.",
           },
           {
             q: "Can a group of 10 travel together to Magaluf?",
-            a: "Yes, as long as a vehicle with enough seats and luggage space is available for your date. The booking form checks capacity and availability before showing the price.",
+            a: "Yes, as long as a vehicle with enough seats and luggage space is available for your date. We check capacity and availability before confirming the price.",
           },
         ],
         cardText: "South-west resort with a wide beach, about 25 minutes from the airport.",
@@ -230,7 +230,7 @@ export const destinations: Destination[] = [
         name: "Magaluf",
         title: "Traslado aeropuerto de Palma a Magaluf | Precio cerrado | youtransfers",
         description:
-          "Traslado privado del aeropuerto de Palma a Magaluf: unos 26 km, unos 25 minutos. Consulta al instante el precio cerrado por vehículo.",
+          "Traslado privado del aeropuerto de Palma a Magaluf: unos 26 km, unos 25 minutos. Reserva por WhatsApp con precio cerrado por vehículo.",
         h1: "Traslados privados del aeropuerto de Palma a Magaluf",
         answer:
           "Un traslado privado del aeropuerto de Palma (PMI) a Magaluf recorre unos 26 km y suele durar unos 25 minutos por la autopista Ma-1. Con youtransfers ves el precio cerrado del vehículo completo antes de reservar, sin cobros por persona.",
@@ -252,11 +252,11 @@ export const destinations: Destination[] = [
           },
           {
             q: "¿Cuánto cuesta el traslado del aeropuerto a Magaluf?",
-            a: "El precio es por vehículo y queda cerrado al reservar. Introduce fecha y pasajeros en el formulario para ver el total exacto.",
+            a: "El precio es por vehículo y queda cerrado al reservar. Envíanos fecha y pasajeros por WhatsApp y te confirmamos el total exacto.",
           },
           {
             q: "¿Puede viajar junto un grupo de 10 personas?",
-            a: "Sí, siempre que haya un vehículo con plazas y espacio de equipaje suficientes para tu fecha. El formulario comprueba capacidad y disponibilidad antes de mostrar el precio.",
+            a: "Sí, siempre que haya un vehículo con plazas y espacio de equipaje suficientes para tu fecha. Comprobamos capacidad y disponibilidad antes de confirmarte el precio.",
           },
         ],
         cardText: "Playa amplia en el suroeste, a unos 25 minutos del aeropuerto.",
@@ -316,7 +316,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "What is the cost of a transfer from Palma Airport to Palma Nova?",
-            a: "The price is fixed per vehicle and depends on the vehicle size and date. You see the full total in the booking form before entering personal details.",
+            a: "The price is fixed per vehicle and depends on the vehicle size and date. We send you the full total on WhatsApp before you book.",
           },
           {
             q: "Is Palma Nova the same as Palmanova?",
@@ -351,7 +351,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "¿Cuánto cuesta el traslado a Palmanova?",
-            a: "El precio es cerrado por vehículo y depende del tamaño y la fecha. Verás el total en el formulario antes de dar tus datos.",
+            a: "El precio es cerrado por vehículo y depende del tamaño y la fecha. Te enviamos el total por WhatsApp antes de reservar.",
           },
           {
             q: "¿Palma Nova y Palmanova son lo mismo?",
@@ -415,7 +415,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "Can I take golf bags in the vehicle?",
-            a: "Add them as special luggage when you book. The booking form checks that the vehicle has room for them.",
+            a: "Tell us about them when you book. We check that the vehicle has room for them.",
           },
           {
             q: "Is the price per person or per vehicle?",
@@ -450,7 +450,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "¿Puedo llevar bolsas de golf?",
-            a: "Añádelas como equipaje especial al reservar. El formulario comprueba que el vehículo tenga espacio.",
+            a: "Indícalas al reservar. Comprobamos que el vehículo tenga espacio.",
           },
           {
             q: "¿El precio es por persona o por vehículo?",
@@ -517,7 +517,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "Can I book a return transfer from Calas de Mallorca to the airport?",
-            a: "Yes. Choose 'Return' in the booking form and add your departure date and time.",
+            a: "Yes. Tell us your departure date and time in the same WhatsApp chat.",
           },
         ],
         cardText: "A quiet clifftop resort above small coves on the east coast.",
@@ -552,7 +552,7 @@ export const destinations: Destination[] = [
           },
           {
             q: "¿Puedo reservar también la vuelta?",
-            a: "Sí. Elige «Ida y vuelta» en el formulario e indica la fecha y hora de regreso.",
+            a: "Sí. Indícanos la fecha y hora de regreso en el mismo chat de WhatsApp.",
           },
         ],
         cardText: "Zona tranquila sobre calas pequeñas en la costa este.",
@@ -874,7 +874,7 @@ export const destinations: Destination[] = [
         tips: ["Cala d'Or is spread around several coves: give the full address of your hotel or villa.", "Book the return together to keep both trips in one place."],
         faqs: [
           { q: "How long is the drive from Palma Airport to Cala d'Or?", a: "Around 50 minutes for about 62 km in normal traffic." },
-          { q: "Can you take us to a villa outside Cala d'Or?", a: "Yes. Enter the villa address in the booking form; we cover the whole island." },
+          { q: "Can you take us to a villa outside Cala d'Or?", a: "Yes. Send us the villa address; we cover the whole island." },
         ],
         cardText: "White houses, a marina and small clear-water coves in the south-east.",
       },
@@ -1320,7 +1320,7 @@ export const destinations: Destination[] = [
         tips: ["Muchas villas tienen acceso con cancela: añade códigos o indicaciones.", "¿Te alojas junto al puerto? Consulta Port d'Andratx."],
         faqs: [
           { q: "¿A qué distancia está Andratx del aeropuerto?", a: "A unos 36 km, unos 32 minutos." },
-          { q: "¿Lleváis a villas privadas?", a: "Sí. Introduce la dirección y las indicaciones de acceso al reservar." },
+          { q: "¿Lleváis a villas privadas?", a: "Sí. Envíanos la dirección y las indicaciones de acceso al reservar." },
         ],
         cardText: "Valle del oeste con bancales de almendros y villas privadas.",
       },

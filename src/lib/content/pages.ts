@@ -10,6 +10,7 @@ export type StaticPageId =
   | "faqs"
   | "contact"
   | "book"
+  | "credits"
   | "manage"
   | "guides";
 
@@ -93,13 +94,13 @@ export const staticPages: StaticPage[] = [
       en: {
         title: "Mallorca & Majorca Airport Transfers | Private Minibus | youtransfers",
         description:
-          "Book private airport transfers in Mallorca with youtransfers. Comfortable minibuses for families and groups, clear prices per vehicle and easy online booking.",
+          "Private airport transfers in Mallorca with youtransfers. Comfortable minibuses for families and groups, clear prices per vehicle and easy WhatsApp booking.",
         h1: "Private airport transfers in Mallorca",
       },
       es: {
         title: "Transfer en Mallorca y aeropuerto de Palma | youtransfers",
         description:
-          "Reserva tu traslado privado en Mallorca con youtransfers. Minibuses para familias y grupos, precios transparentes por vehículo y reservas online.",
+          "Reserva tu traslado privado en Mallorca con youtransfers. Minibuses para familias y grupos, precio cerrado por vehículo y reserva por WhatsApp.",
         h1: "Transfers privados en Mallorca",
       },
     },
@@ -115,14 +116,14 @@ export const staticPages: StaticPage[] = [
         description: "The youtransfers fleet in Mallorca: vehicle categories, seats and luggage capacity. Choose the right vehicle for your group.",
         h1: "Our fleet",
         answer:
-          "youtransfers operates its own fleet of minibuses in Mallorca. Each vehicle category is listed with its seats and luggage capacity, and the booking form only offers vehicles that fit your group.",
+          "youtransfers operates its own fleet of minibuses in Mallorca. Each vehicle category is listed with its seats and luggage capacity, and we assign the one that fits your group.",
       },
       es: {
         title: "Nuestra flota | Minibuses para familias y grupos | youtransfers",
         description: "La flota de youtransfers en Mallorca: categorías de vehículo, plazas y capacidad de equipaje.",
         h1: "Nuestra flota",
         answer:
-          "youtransfers opera una flota propia de minibuses en Mallorca. Cada categoría indica plazas y capacidad de equipaje, y el formulario solo ofrece vehículos que se ajustan a tu grupo.",
+          "youtransfers opera una flota propia de minibuses en Mallorca. Cada categoría indica plazas y capacidad de equipaje, y asignamos la que se ajusta a tu grupo.",
       },
     },
   },
@@ -241,6 +242,16 @@ export const staticPages: StaticPage[] = [
     },
   },
   {
+    id: "credits",
+    slug: { en: "photo-credits", es: "creditos-fotos" },
+    indexable: false,
+    seo: null,
+    copy: {
+      en: { title: "Photo credits | youtransfers", description: "Authors and licences of the photos on this website.", h1: "Photo credits" },
+      es: { title: "Créditos de las fotos | youtransfers", description: "Autores y licencias de las fotografías de esta web.", h1: "Créditos de las fotos" },
+    },
+  },
+  {
     id: "guides",
     slug: { en: "blog", es: "blog" },
     indexable: true,
@@ -257,27 +268,27 @@ export const staticPageById = new Map(staticPages.map((p) => [p.id, p]));
 /** Main FAQ set (home + /faqs). Answers only state confirmed facts or how the platform works. */
 export const mainFaqs: Localized<Faq[]> = {
   en: [
-    { q: "How do I book an airport transfer in Mallorca?", a: "Enter your pickup, destination, date, time and number of passengers in the booking form. You see the total price for each suitable vehicle, choose one, add your details and pay securely online. You receive a confirmation by email." },
-    { q: "Where will my driver meet me at Palma Airport?", a: "In the arrivals hall, after you collect your luggage. The exact meeting point and a contact number are included in your booking confirmation." },
-    { q: "How much does a private transfer in Mallorca cost?", a: "It depends on the route, the vehicle needed for your group, the date and time. The price is per vehicle, not per person, and the booking form shows the total before you enter any personal details." },
-    { q: "What happens if my flight is delayed?", a: "Add your flight number when booking so we have your arrival details. The conditions for delays are shown before you pay and in your confirmation." },
-    { q: "Can I book a return transfer?", a: "Yes. Choose 'Return' in the booking form and add the date and time of your journey back. Both journeys are in the same booking and the total is shown clearly." },
-    { q: "Can I travel with children?", a: "Yes. Indicate the number of children and infants when booking and request child seats in the extras step, giving each child's age so we can prepare the right seat." },
-    { q: "How much luggage can I bring?", a: "Each vehicle category has a set luggage capacity. Enter your suitcases and any special items when booking; the system only offers vehicles with enough space." },
-    { q: "Can I book a minibus for a group?", a: "Yes. Minibuses are the core of our fleet. If your group needs more than one vehicle, the booking form shows the combined price, or you can request a group quote." },
-    { q: "How can I change my booking?", a: "Use 'Manage booking' with your booking reference and email, or the secure link in your confirmation email, to request a change." },
-    { q: "What is the cancellation policy?", a: "The cancellation conditions that apply to your booking are shown before you pay and included in your confirmation. You can request a cancellation from 'Manage booking'." },
+    { q: "How do I book an airport transfer in Mallorca?", a: "Send us a WhatsApp message with your pickup, destination, day, time and number of passengers. We reply with the total price for the right vehicle and, once you accept it, we confirm your booking in the same chat." },
+    { q: "Where will my driver meet me at Palma Airport?", a: "In the arrivals hall, after you collect your luggage. We send you the exact meeting point and a contact number when we confirm your booking." },
+    { q: "How much does a private transfer in Mallorca cost?", a: "It depends on the route, the vehicle needed for your group, the date and time. The price is per vehicle, not per person, and we confirm the total on WhatsApp before you book." },
+    { q: "What happens if my flight is delayed?", a: "Give us your flight number when booking so we have your arrival details. We explain the conditions for delays before you confirm." },
+    { q: "Can I book a return transfer?", a: "Yes. Tell us the date and time of your journey back in the same WhatsApp chat. We confirm both journeys and the total." },
+    { q: "Can I travel with children?", a: "Yes. Tell us the number of children and infants and ask for child seats, giving each child's age so we can prepare the right seat." },
+    { q: "How much luggage can I bring?", a: "Each vehicle category has a set luggage capacity. Tell us your suitcases and any special items when booking so we assign a vehicle with enough space." },
+    { q: "Can I book a minibus for a group?", a: "Yes. Minibuses are the core of our fleet. If your group needs more than one vehicle, we quote the combined price on WhatsApp." },
+    { q: "How can I change my booking?", a: "Send us a message in the same WhatsApp chat where you booked, with the changes you need." },
+    { q: "What is the cancellation policy?", a: "We tell you the cancellation conditions before you confirm your booking. To cancel, write to us in the same WhatsApp chat." },
   ],
   es: [
-    { q: "¿Cómo reservo un traslado desde el aeropuerto en Mallorca?", a: "Introduce recogida, destino, fecha, hora y número de pasajeros en el formulario. Verás el precio total de cada vehículo adecuado, eliges uno, añades tus datos y pagas online de forma segura. Recibirás la confirmación por email." },
-    { q: "¿Dónde me espera el conductor en el aeropuerto de Palma?", a: "En el vestíbulo de llegadas, después de recoger el equipaje. El punto de encuentro exacto y un teléfono de contacto figuran en tu confirmación." },
-    { q: "¿Cuánto cuesta un traslado privado en Mallorca?", a: "Depende de la ruta, del vehículo que necesite tu grupo, de la fecha y de la hora. El precio es por vehículo, no por persona, y el formulario muestra el total antes de pedirte datos personales." },
-    { q: "¿Qué pasa si mi vuelo se retrasa?", a: "Añade tu número de vuelo al reservar para que tengamos los datos de llegada. Las condiciones para retrasos se muestran antes de pagar y en tu confirmación." },
-    { q: "¿Puedo reservar ida y vuelta?", a: "Sí. Elige «Ida y vuelta» en el formulario e indica fecha y hora del regreso. Ambos trayectos van en la misma reserva con el total desglosado." },
-    { q: "¿Puedo viajar con niños?", a: "Sí. Indica el número de niños y bebés al reservar y solicita sillas infantiles en el paso de extras, con la edad de cada niño." },
-    { q: "¿Cuánto equipaje puedo llevar?", a: "Cada categoría de vehículo tiene una capacidad de equipaje. Indica tus maletas y objetos especiales al reservar; el sistema solo ofrece vehículos con espacio suficiente." },
-    { q: "¿Puedo reservar un minibús para un grupo?", a: "Sí. Los minibuses son la base de nuestra flota. Si tu grupo necesita más de un vehículo, el formulario muestra el precio conjunto, o puedes pedir presupuesto." },
-    { q: "¿Cómo modifico mi reserva?", a: "Desde «Mi reserva», con tu localizador y email, o con el enlace seguro de tu email de confirmación, puedes solicitar un cambio." },
-    { q: "¿Cuál es la política de cancelación?", a: "Las condiciones de cancelación de tu reserva se muestran antes de pagar y figuran en tu confirmación. Puedes solicitar la cancelación desde «Mi reserva»." },
+    { q: "¿Cómo reservo un traslado desde el aeropuerto en Mallorca?", a: "Envíanos un WhatsApp con recogida, destino, día, hora y número de pasajeros. Te respondemos con el precio total del vehículo adecuado y, cuando lo aceptes, confirmamos la reserva en el mismo chat." },
+    { q: "¿Dónde me espera el conductor en el aeropuerto de Palma?", a: "En el vestíbulo de llegadas, después de recoger el equipaje. Te enviamos el punto de encuentro exacto y un teléfono de contacto al confirmar la reserva." },
+    { q: "¿Cuánto cuesta un traslado privado en Mallorca?", a: "Depende de la ruta, del vehículo que necesite tu grupo, de la fecha y de la hora. El precio es por vehículo, no por persona, y te confirmamos el total por WhatsApp antes de reservar." },
+    { q: "¿Qué pasa si mi vuelo se retrasa?", a: "Indícanos tu número de vuelo al reservar para que tengamos los datos de llegada. Te explicamos las condiciones para retrasos antes de confirmar." },
+    { q: "¿Puedo reservar ida y vuelta?", a: "Sí. Indícanos la fecha y hora del regreso en el mismo chat de WhatsApp. Te confirmamos ambos trayectos y el total." },
+    { q: "¿Puedo viajar con niños?", a: "Sí. Dinos el número de niños y bebés y pide sillas infantiles, con la edad de cada niño." },
+    { q: "¿Cuánto equipaje puedo llevar?", a: "Cada categoría de vehículo tiene una capacidad de equipaje. Indica tus maletas y objetos especiales al reservar para asignarte un vehículo con espacio suficiente." },
+    { q: "¿Puedo reservar un minibús para un grupo?", a: "Sí. Los minibuses son la base de nuestra flota. Si tu grupo necesita más de un vehículo, te damos el precio conjunto por WhatsApp." },
+    { q: "¿Cómo modifico mi reserva?", a: "Escríbenos en el mismo chat de WhatsApp en el que reservaste e indícanos el cambio que necesitas." },
+    { q: "¿Cuál es la política de cancelación?", a: "Te informamos de las condiciones de cancelación antes de confirmar la reserva. Para cancelar, escríbenos en el mismo chat de WhatsApp." },
   ],
 };

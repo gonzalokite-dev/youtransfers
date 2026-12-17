@@ -7,6 +7,7 @@ import { services } from "@/lib/content/services";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 import { isPublished, pathFor } from "@/lib/i18n/routes";
+import { whatsappHref } from "@/lib/whatsapp";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -33,7 +34,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           <div className="mt-6 space-y-1 text-sm text-white/80">
             <h2 className="sr-only">{t.footer.contact}</h2>
             {phone && <p><a className={link} href={`tel:${phone}`} data-track="phone_click">{phone}</a></p>}
-            {whatsapp && <p><a className={link} href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} data-track="whatsapp_click" rel="noopener">WhatsApp</a></p>}
+            {whatsapp && <p><a className={link} href={whatsappHref(locale)} data-track="whatsapp_click" rel="noopener">WhatsApp</a></p>}
             {email && <p><a className={link} href={`mailto:${email}`} data-track="email_click">{email}</a></p>}
             {hours && <p>{hours}</p>}
             {!phone && !email && <p className="text-white/60">{t.footer.contactPending}</p>}
@@ -65,7 +66,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             <li><Link className={link} href={pathFor("static:guides", locale)}>{t.nav.guides}</Link></li>
             <li><Link className={link} href={pathFor("static:faqs", locale)}>{t.nav.faqs}</Link></li>
             <li><Link className={link} href={pathFor("static:contact", locale)}>{t.nav.contact}</Link></li>
-            <li><Link className={link} href={pathFor("static:manage", locale)}>{t.nav.manage}</Link></li>
+            <li><Link className={link} href={pathFor("static:credits", locale)}>{t.footer.credits}</Link></li>
           </ul>
         </div>
         <div>
@@ -79,7 +80,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/70 md:flex-row md:items-center md:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/70 md:flex-row md:items-center md:justify-between md:pr-24 max-md:pb-24">
           <p>
             © {year} {legalName ?? "youtransfers"}{taxId ? ` · CIF ${taxId}` : ""}. {t.footer.rights}
           </p>

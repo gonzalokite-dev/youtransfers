@@ -5,7 +5,7 @@ import { BlogIndexPage } from "@/components/pages/BlogIndexPage";
 import { BlogPostPage } from "@/components/pages/BlogPostPage";
 import { HomePage } from "@/components/pages/HomePage";
 import { ServicePage } from "@/components/pages/ServicePage";
-import { AboutPage, ContactPage, DestinationsIndexPage, FaqsPage, FleetPage, LegalPageView, PartnersPage } from "@/components/pages/SimplePages";
+import { AboutPage, ContactPage, CreditsPage, DestinationsIndexPage, FaqsPage, FleetPage, LegalPageView, PartnersPage } from "@/components/pages/SimplePages";
 import { BookPage } from "@/components/pages/booking/BookPage";
 import { ConfirmationPage } from "@/components/pages/booking/ConfirmationPage";
 import { ManagePage } from "@/components/pages/booking/ManagePage";
@@ -17,6 +17,7 @@ import { staticPageById } from "@/lib/content/pages";
 import { serviceById } from "@/lib/content/services";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { resolveRoute, routes, type RouteEntry } from "@/lib/i18n/routes";
+import { photoForRoute } from "@/lib/content/photos";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const dynamicParams = false;
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[[...slu
   const { title, description } = titleAndDescription(route, locale);
   const post = route.def.kind === "blog" ? blogPostById.get(route.def.id) : undefined;
   const article = post ? { publishedTime: post.datePublished, modifiedTime: post.dateModified, section: clusterLabels[post.cluster][locale] } : undefined;
-  return buildMetadata({ locale, routeKey: route.key, title, description, article });
+  return buildMetadata({ locale, routeKey: route.key, title, description, article, ogImage: photoForRoute(route.key)?.src });
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/[[...slug]]">) {
@@ -103,6 +104,7 @@ export default async function Page({ params }: PageProps<"/[locale]/[[...slug]]"
         case "guides": return <BlogIndexPage locale={locale} />;
         case "book": return <BookPage locale={locale} />;
         case "manage": return <ManagePage locale={locale} />;
+        case "credits": return <CreditsPage locale={locale} />;
       }
   }
   notFound();

@@ -1,0 +1,266 @@
+{
+  "hero": {
+    "src": "/images/mallorca/cala-turquoise-water-mallorca.webp",
+    "alt": {
+      "en": "Turquoise sea and green hills on the coast of Mallorca",
+      "es": "Mar turquesa y colinas verdes en la costa de Mallorca"
+    },
+    "author": "Kally",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bucht_von_Cala_Agulla.JPG"
+  },
+  "alcudia": {
+    "src": "/images/mallorca/alcudia-beach.webp",
+    "alt": {
+      "en": "Sandy beach in Alcúdia with the mountains behind",
+      "es": "Playa de arena de Alcúdia con las montañas al fondo"
+    },
+    "author": "paul foster",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alcudia_beach_-_panoramio.jpg"
+  },
+  "magaluf": {
+    "src": "/images/mallorca/magaluf-beach.webp",
+    "alt": {
+      "en": "Magaluf beach with clear shallow water",
+      "es": "Playa de Magaluf con agua clara y poco profunda"
+    },
+    "author": "Rafael Ortega Díaz",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Magalluf-Mallorca2-rafax.JPG"
+  },
+  "palmanova": {
+    "src": "/images/mallorca/palmanova-bay.webp",
+    "alt": {
+      "en": "Aerial view of Palmanova bay and beach",
+      "es": "Vista de la bahía y la playa de Palmanova"
+    },
+    "author": "Liilia Moroz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mallorca_Palmanova_2024.jpg"
+  },
+  "santa-ponsa": {
+    "src": "/images/mallorca/santa-ponsa-cove.webp",
+    "alt": {
+      "en": "Rocky cove with green water in Santa Ponsa",
+      "es": "Cala rocosa de aguas verdes en Santa Ponsa"
+    },
+    "author": "Дмитрий Мозжухин",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D1%82%D0%B0_%D0%9F%D0%BE%D0%BD%D1%81%D0%B0_-_panoramio_(2).jpg"
+  },
+  "calas-de-mallorca": {
+    "src": "/images/mallorca/calas-de-mallorca-beach.webp",
+    "alt": {
+      "en": "Small sandy cove in Calas de Mallorca",
+      "es": "Pequeña cala de arena en Calas de Mallorca"
+    },
+    "author": "Anka D.",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cales_de_Mallorca_-_panoramio.jpg"
+  },
+  "puerto-pollensa": {
+    "src": "/images/mallorca/puerto-pollensa-harbour.webp",
+    "alt": {
+      "en": "Harbour of Puerto Pollensa below the mountains",
+      "es": "Puerto de Pollença al pie de las montañas"
+    },
+    "author": "Malopez 21",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puerto_de_Pollenca,_04.jpg"
+  },
+  "pollensa": {
+    "src": "/images/mallorca/pollensa-old-town-square.webp",
+    "alt": {
+      "en": "Main square in Pollença old town",
+      "es": "Plaza Mayor del casco antiguo de Pollença"
+    },
+    "author": "Josi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pollen%C3%A7a.jpg"
+  },
+  "playa-de-muro": {
+    "src": "/images/mallorca/playa-de-muro-dunes.webp",
+    "alt": {
+      "en": "Sand dunes and vegetation at Playa de Muro",
+      "es": "Dunas y vegetación en la Playa de Muro"
+    },
+    "author": "Marc Ryckaert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Platja_de_Muro_R13.jpg"
+  },
+  "port-alcudia": {
+    "src": "/images/mallorca/port-alcudia-marina.webp",
+    "alt": {
+      "en": "Marina of Port d'Alcúdia",
+      "es": "Puerto deportivo de Port d'Alcúdia"
+    },
+    "author": "Steffen Mokosch",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_d%27Alc%C3%BAdia_2024_1.jpg"
+  },
+  "cala-dor": {
+    "src": "/images/mallorca/cala-dor-marina.webp",
+    "alt": {
+      "en": "White houses and boats in Cala d'Or marina",
+      "es": "Casas blancas y barcos en la marina de Cala d'Or"
+    },
+    "author": "Friedrich Haag",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Strukturen_am_Wasser_003_2017_11_16.jpg"
+  },
+  "can-picafort": {
+    "src": "/images/mallorca/can-picafort-beach.webp",
+    "alt": {
+      "en": "Can Picafort beach with straw parasols",
+      "es": "Playa de Can Picafort con sombrillas de paja"
+    },
+    "author": "Marc Ryckaert (MJJR)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Can_Picafort_R27.jpg"
+  },
+  "soller": {
+    "src": "/images/mallorca/soller-main-square.webp",
+    "alt": {
+      "en": "Cafés and church in the centre of Sóller",
+      "es": "Terrazas e iglesia en el centro de Sóller"
+    },
+    "author": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Plaza_Scene_-_Soller_-_Mallorca_-_Spain_(14533190653).jpg"
+  },
+  "port-de-soller": {
+    "src": "/images/mallorca/port-de-soller-tram.webp",
+    "alt": {
+      "en": "Historic wooden tram beside the sea in Port de Sóller",
+      "es": "Tranvía histórico de madera junto al mar en el Puerto de Sóller"
+    },
+    "author": "Alain Gavillet from Chêne-Bougeries, Suisse",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tram_23_leading_4-car_train_in_Port_de_S%C3%B3ller,_next_to_the_bay.jpg"
+  },
+  "cala-millor": {
+    "src": "/images/mallorca/cala-millor-beach.webp",
+    "alt": {
+      "en": "Cala Millor beach and seafront",
+      "es": "Playa y paseo marítimo de Cala Millor"
+    },
+    "author": "Olaf Tausch",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cala_Millor_Platja_24.jpg"
+  },
+  "palma": {
+    "src": "/images/mallorca/palma-cathedral.webp",
+    "alt": {
+      "en": "Palma Cathedral seen from the Parc de la Mar",
+      "es": "La Catedral de Palma vista desde el Parc de la Mar"
+    },
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca,_Kathedrale_La_Seu_--_2009_--_5.jpg"
+  },
+  "cala-ratjada": {
+    "src": "/images/mallorca/cala-ratjada-agulla-beach.webp",
+    "alt": {
+      "en": "Sandy beach and pine hills near Cala Ratjada",
+      "es": "Playa de arena y pinares cerca de Cala Ratjada"
+    },
+    "author": "Olaf Tausch",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cala_Agulla_01.jpg"
+  },
+  "andratx": {
+    "src": "/images/mallorca/andratx-coast-dragonera.webp",
+    "alt": {
+      "en": "Coast of Andratx with Sa Dragonera island",
+      "es": "Costa de Andratx con la isla de Sa Dragonera"
+    },
+    "author": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa_Dragonera_i_La_Trapa.JPG"
+  },
+  "port-andratx": {
+    "src": "/images/mallorca/port-andratx-harbour.webp",
+    "alt": {
+      "en": "Boats moored in Port d'Andratx",
+      "es": "Barcos amarrados en el Puerto de Andratx"
+    },
+    "author": "Geir Hval (www.MacWhale.eu)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_d%27Andratx_(2016.05.16).jpg"
+  },
+  "airport": {
+    "src": "/images/mallorca/palma-airport-apron.webp",
+    "alt": {
+      "en": "Aircraft at the gate at Palma de Mallorca Airport",
+      "es": "Avión en la puerta de embarque del aeropuerto de Palma"
+    },
+    "author": "GerritR",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca,_Blick_auf_das_Vorfeld_bei_Gate_C48_II.jpg"
+  },
+  "tramuntana": {
+    "src": "/images/mallorca/serra-de-tramuntana-coast.webp",
+    "alt": {
+      "en": "Serra de Tramuntana mountains meeting the sea",
+      "es": "La Serra de Tramuntana junto al mar"
+    },
+    "author": "Graeme Churchard",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cala_d%27Estellencs_Buntsandstein,_Muschelkalk_and_Quaternary_conglomerates.jpg"
+  },
+  "train": {
+    "src": "/images/mallorca/soller-train.webp",
+    "alt": {
+      "en": "The vintage wooden Sóller train",
+      "es": "El histórico tren de madera de Sóller"
+    },
+    "author": "Isiwal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:S%C3%B3ller_Tren_de_S%C3%B3ller-4334.jpg"
+  },
+  "cruise": {
+    "src": "/images/mallorca/palma-cruise-port.webp",
+    "alt": {
+      "en": "Cruise ship docked at the port of Palma",
+      "es": "Crucero atracado en el puerto de Palma"
+    },
+    "author": "Rene Cortin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mein_Schiff_5_in_the_Port_of_Palma_de_Mallorca.jpg"
+  },
+  "trenc": {
+    "src": "/images/mallorca/es-trenc-beach.webp",
+    "alt": {
+      "en": "Crystal-clear water at Es Trenc beach",
+      "es": "Agua cristalina en la playa de Es Trenc"
+    },
+    "author": "Malopez 21",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Es_Trenc,_playa,_al_fondo_Sa_R%C3%A1pita.jpg"
+  }
+}

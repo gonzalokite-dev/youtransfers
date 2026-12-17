@@ -1,4 +1,5 @@
 import { PostCard } from "@/components/blog/PostCard";
+import { photoForRoute } from "@/lib/content/photos";
 import { Hero } from "@/components/sections/Hero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -25,7 +26,7 @@ export function BlogIndexPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(organizationLd(), webPageLd({ url, name: c.title, description: c.description, locale, breadcrumbId: `${url}#breadcrumb`, type: "CollectionPage" }), breadcrumbLd(url, crumbs.map((x) => ({ name: x.name, url: absoluteUrl(x.href) }))), itemList)} />
-      <Hero compact title={c.h1} sub={c.description} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
+      <Hero compact title={c.h1} sub={c.description} photo={photoForRoute("static:guides")} locale={locale} breadcrumbs={<Breadcrumbs items={crumbs} dark />} />
       <div className="container-page space-y-14 py-12">
         {pillar && (
           <section aria-label={pillar.locales[locale]!.h1}>

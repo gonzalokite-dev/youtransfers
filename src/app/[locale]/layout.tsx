@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { WhatsAppFloat } from "@/components/whatsapp/WhatsApp";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { EnvironmentBanner } from "@/components/layout/EnvironmentBanner";
 import { siteUrl } from "@/lib/config/env";
@@ -48,6 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <Footer locale={locale} t={t} />
+        <WhatsAppFloat locale={locale} />
         <ConsentManager locale={locale} gtmId={process.env.NEXT_PUBLIC_GTM_ID} policyHref={pathFor("legal:cookies", locale)} />
       </body>
     </html>

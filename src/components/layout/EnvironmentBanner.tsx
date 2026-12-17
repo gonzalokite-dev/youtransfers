@@ -1,4 +1,5 @@
 import { bookingMode, demoDataAllowed } from "@/lib/config/env";
+import { bookingEngineEnabled } from "@/lib/config/features";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -8,7 +9,7 @@ export function EnvironmentBanner({ locale }: { locale: Locale }) {
   if (demoDataAllowed) {
     return <div role="note" className="bg-bougainvillea px-4 py-1.5 text-center text-xs font-semibold text-white">{t.common.demoBanner}</div>;
   }
-  if (bookingMode() === "request") {
+  if (bookingEngineEnabled && bookingMode() === "request") {
     return <div role="note" className="bg-sun px-4 py-1.5 text-center text-xs font-semibold text-deep">{t.common.requestModeBanner}</div>;
   }
   return null;

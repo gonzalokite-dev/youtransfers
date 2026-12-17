@@ -100,7 +100,7 @@ export const palmaAirportGuide: BlogPost = {
             { type: "p", text: "EMT line A1 runs to Palma city centre and A2 to S'Arenal. TIB lines A11, A32, A42 and A51 connect the airport directly with Camp de Mar, Can Picafort, Cala Bona and Campos. It is the cheapest option, but it means carrying your luggage on and off, intermediate stops and sometimes a change of bus. Full details in our [Palma Airport bus guide](@blog:palma-airport-bus)." },
             { type: "h3", text: "4. Ride-hailing apps (VTC)" },
             { type: "p", text: "Aena lists several licensed VTC operators, including Uber, with a pick-up point outside the arrivals hall. Availability is best for short trips around Palma. Find out what is available in our article [is there Uber in Mallorca?](@blog:uber-mallorca)" },
-            { type: "cta", title: "Travelling as a family or group?", text: "See the fixed price for your vehicle before entering any personal details.", button: "Get my transfer price", href: "@book?from=pmi" },
+            { type: "cta", title: "Travelling as a family or group?", text: "Ask on WhatsApp and get a fixed price for your vehicle before you book.", button: "Get my transfer price", href: "@book?from=pmi" },
           ],
         },
         {
@@ -245,7 +245,7 @@ export const palmaAirportGuide: BlogPost = {
             { type: "p", text: "La línea A1 de la EMT va al centro de Palma y la A2 a S'Arenal. Las líneas TIB A11, A32, A42 y A51 conectan directamente con Camp de Mar, Can Picafort, Cala Bona y Campos. Es lo más barato, pero implica cargar maletas, paradas intermedias y a veces transbordos. Todos los detalles en la guía del [bus del aeropuerto de Palma](@blog:palma-airport-bus)." },
             { type: "h3", text: "4. VTC y apps" },
             { type: "p", text: "Aena indica varios operadores de VTC autorizados, entre ellos Uber, con punto de recogida en el exterior de llegadas. Funcionan mejor en trayectos cortos por Palma. Te lo explicamos en [¿hay Uber en Mallorca?](@blog:uber-mallorca)" },
-            { type: "cta", title: "¿Viajas en familia o en grupo?", text: "Consulta el precio cerrado de tu vehículo sin dar datos personales.", button: "Consultar precio", href: "@book?from=pmi" },
+            { type: "cta", title: "¿Viajas en familia o en grupo?", text: "Pide por WhatsApp el precio cerrado de tu vehículo antes de reservar.", button: "Consultar precio", href: "@book?from=pmi" },
           ],
         },
         {

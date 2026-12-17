@@ -42,7 +42,7 @@ export const business = {
 
   // ── Contact ───────────────────────────────────────────────────────────────
   phone: pending<string>("Teléfono en formato E.164, p. ej. +34971000000 (the brandbook number is an example)"),
-  whatsapp: pending<string>("Número de WhatsApp Business en E.164"),
+  whatsapp: confirmed("+34663482301", "Facilitado por el cliente, 17/12/2026"),
   email: pending<string>("Email de atención al cliente"),
   bookingsEmail: pending<string>("Email operativo para reservas (remitente de notificaciones)"),
   openingHours: pending<string>("Horario real de atención (no publicar 24/7 sin confirmar)"),

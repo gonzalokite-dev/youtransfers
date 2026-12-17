@@ -90,7 +90,7 @@ export const services: Service[] = [
           {
             heading: "How a private airport transfer works",
             paragraphs: [
-              "You book online with your flight details, the address of your hotel, villa or apartment and the number of passengers and bags. The booking form shows the total price for the vehicle before asking for any personal details.",
+              "You book on WhatsApp with your flight details, the address of your hotel, villa or apartment and the number of passengers and bags. We reply with the total price for the vehicle before you confirm.",
               "On arrival, your driver meets you in the arrivals area and takes you straight to your accommodation, without stops at other hotels.",
             ],
             bullets: [
@@ -111,7 +111,7 @@ export const services: Service[] = [
             heading: "Arriving at Palma de Mallorca Airport",
             paragraphs: [
               "Palma de Mallorca Airport (PMI) is about 8 km east of Palma city. All passenger flights use one terminal building, with arrivals on the ground floor.",
-              "After collecting your bags, go through the exit to the arrivals hall, where your driver will be waiting. The exact meeting point and contact number are included in your booking confirmation.",
+              "After collecting your bags, go through the exit to the arrivals hall, where your driver will be waiting. We send you the exact meeting point and contact number when we confirm your booking.",
             ],
           },
           {
@@ -124,11 +124,11 @@ export const services: Service[] = [
         faqs: [
           {
             q: "How do I book a transfer from Palma Airport?",
-            a: "Enter your pickup (Palma Airport), destination, date, time and passengers in the booking form. You will see the price for each suitable vehicle, choose one, add your details and pay securely online.",
+            a: "Send us a WhatsApp with your pickup (Palma Airport), destination, date, time and passengers. We reply with the price for the right vehicle and confirm your booking in the same chat.",
           },
           {
             q: "What should I do if my flight is delayed?",
-            a: "Add your flight number when you book so we have your arrival details. If your plans change, contact us using the details in your confirmation.",
+            a: "Give us your flight number when you book so we have your arrival details. If your plans change, write to us in the same WhatsApp chat.",
           },
           {
             q: "Is the price per person?",
@@ -149,7 +149,7 @@ export const services: Service[] = [
           {
             heading: "Cómo funciona un traslado privado desde el aeropuerto",
             paragraphs: [
-              "Reservas online con los datos del vuelo, la dirección de tu hotel, villa o apartamento y el número de pasajeros y maletas. El formulario muestra el precio total del vehículo antes de pedirte datos personales.",
+              "Reservas por WhatsApp con los datos del vuelo, la dirección de tu hotel, villa o apartamento y el número de pasajeros y maletas. Te respondemos con el precio total del vehículo antes de confirmar.",
               "Al llegar, tu conductor te espera en la zona de llegadas y te lleva directo a tu alojamiento, sin paradas en otros hoteles.",
             ],
             bullets: [
@@ -170,7 +170,7 @@ export const services: Service[] = [
             heading: "Llegar al aeropuerto de Palma de Mallorca",
             paragraphs: [
               "El aeropuerto de Palma (PMI) está a unos 8 km al este de la ciudad. Todos los vuelos de pasajeros usan un único edificio terminal, con las llegadas en la planta baja.",
-              "Tras recoger el equipaje, sal al vestíbulo de llegadas, donde te espera tu conductor. El punto de encuentro exacto y el teléfono de contacto figuran en tu confirmación.",
+              "Tras recoger el equipaje, sal al vestíbulo de llegadas, donde te espera tu conductor. Te enviamos el punto de encuentro exacto y el teléfono de contacto al confirmar la reserva.",
             ],
           },
           {
@@ -183,11 +183,11 @@ export const services: Service[] = [
         faqs: [
           {
             q: "¿Cómo reservo un traslado desde el aeropuerto de Palma?",
-            a: "Introduce recogida (aeropuerto de Palma), destino, fecha, hora y pasajeros en el formulario. Verás el precio de cada vehículo adecuado, eliges uno, añades tus datos y pagas de forma segura.",
+            a: "Envíanos un WhatsApp con recogida (aeropuerto de Palma), destino, fecha, hora y pasajeros. Te respondemos con el precio del vehículo adecuado y confirmamos la reserva en el mismo chat.",
           },
           {
             q: "¿Qué pasa si mi vuelo se retrasa?",
-            a: "Añade tu número de vuelo al reservar para que tengamos los datos de llegada. Si cambian tus planes, contacta con nosotros con los datos de tu confirmación.",
+            a: "Indícanos tu número de vuelo al reservar para que tengamos los datos de llegada. Si cambian tus planes, escríbenos en el mismo chat de WhatsApp.",
           },
           {
             q: "¿El precio es por persona?",
@@ -268,11 +268,11 @@ export const services: Service[] = [
         faqs: [
           {
             q: "Can I book a private transfer that does not start at the airport?",
-            a: "Yes. Enter any pickup and drop-off address within our service area in the booking form.",
+            a: "Yes. Send us any pickup and drop-off address within our service area.",
           },
           {
             q: "How far in advance should I book?",
-            a: "As early as you can, especially in July and August. The booking form shows real availability for your date.",
+            a: "As early as you can, especially in July and August. We confirm availability for your date when you message us.",
           },
         ],
       },
@@ -315,7 +315,7 @@ export const services: Service[] = [
           },
           {
             q: "¿Con cuánta antelación debo reservar?",
-            a: "Cuanto antes, sobre todo en julio y agosto. El formulario muestra la disponibilidad real para tu fecha.",
+            a: "Cuanto antes, sobre todo en julio y agosto. Al escribirnos te confirmamos la disponibilidad para tu fecha.",
           },
         ],
       },
@@ -362,10 +362,10 @@ export const services: Service[] = [
         copy: {
           title: "Minibus Transfers in Mallorca with Driver | youtransfers",
           description:
-            "Book a minibus with a professional driver in Mallorca for airport transfers, families and groups. Seats and luggage space checked before you pay.",
+            "Book a minibus with a professional driver in Mallorca for airport transfers, families and groups. Seats and luggage space checked before we confirm.",
           h1: "Minibus Transfers in Mallorca",
           answer:
-            "youtransfers operates minibuses with professional drivers for airport transfers and journeys across Mallorca. Each booking checks seats and luggage space before you pay, so your whole group and its bags travel together.",
+            "youtransfers operates minibuses with professional drivers for airport transfers and journeys across Mallorca. We check seats and luggage space before confirming each booking, so your whole group and its bags travel together.",
         },
         sections: [
           {
@@ -378,18 +378,18 @@ export const services: Service[] = [
           {
             heading: "Our fleet",
             paragraphs: [
-              "Our fleet page lists each vehicle category with its seats and luggage capacity. The booking form only offers vehicles that fit your group and are available for your date.",
+              "Our fleet page lists each vehicle category with its seats and luggage capacity. We offer only vehicles that fit your group and are available for your date.",
             ],
           },
         ],
         faqs: [
           {
             q: "How many passengers fit in a minibus?",
-            a: "It depends on the vehicle category. Seats and luggage capacity are shown for each vehicle in the booking form and on our fleet page.",
+            a: "It depends on the vehicle category. Seats and luggage capacity are shown on our fleet page, and we confirm them when you book.",
           },
           {
             q: "What if our group does not fit in one minibus?",
-            a: "If more than one vehicle is needed and available, the booking form shows the total price for all of them. For large groups you can also request a quote.",
+            a: "If more than one vehicle is needed and available, we quote the total price for all of them.",
           },
         ],
       },
@@ -397,7 +397,7 @@ export const services: Service[] = [
         copy: {
           title: "Minibús con conductor en Mallorca | Grupos y familias | youtransfers",
           description:
-            "Alquila un minibús con conductor en Mallorca para traslados al aeropuerto, familias y grupos. Plazas y equipaje comprobados antes de pagar.",
+            "Alquila un minibús con conductor en Mallorca para traslados al aeropuerto, familias y grupos. Plazas y equipaje comprobados antes de confirmar.",
           h1: "Minibús con conductor en Mallorca",
           answer:
             "youtransfers opera minibuses con conductor profesional para traslados al aeropuerto y trayectos por toda Mallorca. Cada reserva comprueba plazas y espacio de equipaje antes del pago, para que todo el grupo viaje junto.",
@@ -413,7 +413,7 @@ export const services: Service[] = [
           {
             heading: "Nuestra flota",
             paragraphs: [
-              "En la página de flota verás cada categoría de vehículo con sus plazas y capacidad de equipaje. El formulario solo ofrece vehículos que se ajustan a tu grupo y están disponibles en tu fecha.",
+              "En la página de flota verás cada categoría de vehículo con sus plazas y capacidad de equipaje. Solo ofrecemos vehículos que se ajustan a tu grupo y están disponibles en tu fecha.",
             ],
           },
           {
@@ -426,11 +426,11 @@ export const services: Service[] = [
         faqs: [
           {
             q: "¿Cuántas personas caben en un minibús?",
-            a: "Depende de la categoría. Las plazas y el equipaje de cada vehículo aparecen en el formulario de reserva y en la página de flota.",
+            a: "Depende de la categoría. Las plazas y el equipaje de cada vehículo aparecen en la página de flota y te los confirmamos al reservar.",
           },
           {
             q: "¿Y si el grupo no cabe en un minibús?",
-            a: "Si hacen falta varios vehículos y están disponibles, el formulario muestra el precio total. Para grupos grandes puedes pedir presupuesto.",
+            a: "Si hacen falta varios vehículos y están disponibles, te damos el precio total. Para grupos grandes puedes pedir presupuesto.",
           },
         ],
       },
@@ -494,7 +494,7 @@ export const services: Service[] = [
           {
             heading: "Request a quote",
             paragraphs: [
-              "Tell us the dates, approximate number of people, pickup and drop-off points and any special requirements. We reply with a written quote. For simple groups that fit in one or two vehicles, you can also book online straight away.",
+              "Tell us on WhatsApp the dates, approximate number of people, pickup and drop-off points and any special requirements. We reply with a written quote.",
             ],
           },
         ],
@@ -531,7 +531,7 @@ export const services: Service[] = [
           {
             heading: "Solicita presupuesto",
             paragraphs: [
-              "Indícanos fechas, número aproximado de personas, puntos de recogida y destino y cualquier necesidad especial. Te respondemos con un presupuesto por escrito. Si el grupo cabe en uno o dos vehículos, también puedes reservar online.",
+              "Indícanos por WhatsApp fechas, número aproximado de personas, puntos de recogida y destino y cualquier necesidad especial. Te respondemos con un presupuesto por escrito.",
             ],
           },
         ],

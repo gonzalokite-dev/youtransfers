@@ -5,8 +5,8 @@ import { track } from "@/lib/analytics/events";
 import { Notice } from "@/components/ui/Notice";
 
 const copy = {
-  en: { name: "Full name", email: "Email", phone: "Phone (with country code)", company: "Company (optional)", date: "Date(s)", people: "Approximate number of people", details: "Pickups, destinations and timings", consent: "I have read the privacy policy and agree that youtransfers uses these details to answer my request.", submit: "Send request", sending: "Sending…", ok: "Thank you. We have received your request and will reply by email.", err: "We could not send your request. Please try again or contact us by email.", required: "This field is required." },
-  es: { name: "Nombre y apellidos", email: "Email", phone: "Teléfono (con prefijo)", company: "Empresa (opcional)", date: "Fecha(s)", people: "Número aproximado de personas", details: "Recogidas, destinos y horarios", consent: "He leído la política de privacidad y acepto que youtransfers use estos datos para responder a mi solicitud.", submit: "Enviar solicitud", sending: "Enviando…", ok: "Gracias. Hemos recibido tu solicitud y te responderemos por email.", err: "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por email.", required: "Este campo es obligatorio." },
+  en: { name: "Full name", email: "Email", phone: "Phone (with country code)", company: "Company (optional)", details: "Pickups, destinations and timings", consent: "I have read the privacy policy and agree that youtransfers uses these details to answer my request.", submit: "Send request", sending: "Sending…", ok: "Thank you. We have received your request and will reply by email.", err: "We could not send your request. Please try again or contact us by email.", required: "This field is required." },
+  es: { name: "Nombre y apellidos", email: "Email", phone: "Teléfono (con prefijo)", company: "Empresa (opcional)", details: "Recogidas, destinos y horarios", consent: "He leído la política de privacidad y acepto que youtransfers use estos datos para responder a mi solicitud.", submit: "Enviar solicitud", sending: "Enviando…", ok: "Gracias. Hemos recibido tu solicitud y te responderemos por email.", err: "No hemos podido enviar tu solicitud. Inténtalo de nuevo o escríbenos por email.", required: "Este campo es obligatorio." },
 };
 
 /** Group / event / partner / contact lead form. Posts to /api/leads (validated + rate limited server-side). */
@@ -53,8 +53,6 @@ export function QuoteRequestForm({ locale, leadType, showCompany = true, analyti
       {f("email", t.email, "email", true, "email")}
       {f("phone", t.phone, "tel", false, "tel")}
       {showCompany && f("company", t.company, "text", false, "organization")}
-      {f("dates", t.date)}
-      {f("people", t.people, "number")}
       <div className="md:col-span-2">
         <label htmlFor={`${id}-details`} className="field-label">{t.details} *</label>
         <textarea id={`${id}-details`} name="details" rows={4} className="field" maxLength={3000} aria-invalid={errors.details ? true : undefined} aria-describedby={errors.details ? `${id}-details-e` : undefined} />

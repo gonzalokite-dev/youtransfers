@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { bookingEngineEnabled } from "../../src/lib/config/features";
+
+test.skip(!bookingEngineEnabled, "Online booking engine is switched off: bookings go through WhatsApp.");
 
 const inDays = (n: number) => {
   const d = new Date(Date.now() + n * 86400000);

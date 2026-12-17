@@ -37,6 +37,5 @@ export function secondaryNav(locale: Locale, t: Dictionary): NavLink[] {
     { href: pathFor("static:about", locale), label: t.nav.about },
     { href: pathFor("static:faqs", locale), label: t.nav.faqs },
     { href: pathFor("static:contact", locale), label: t.nav.contact },
-    { href: pathFor("static:manage", locale), label: t.nav.manage },
   ];
 }
