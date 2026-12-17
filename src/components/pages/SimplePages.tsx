@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FaqList } from "@/components/ui/FaqList";
 import { Notice } from "@/components/ui/Notice";
 import { business, publicValue } from "@/lib/config/business";
+import { leadFormsEnabled } from "@/lib/config/features";
 import { destinations } from "@/lib/content/destinations";
 import { legalPages, legalPendingNotice, type LegalId } from "@/lib/content/legal";
 import { mainFaqs, staticPageById, type StaticPageId } from "@/lib/content/pages";
@@ -174,10 +175,18 @@ export function ContactPage({ locale }: { locale: Locale }) {
           {!phone && !email && <div className="mt-4"><Notice tone="info">{t.footer.contactPending}</Notice></div>}
           <WhatsAppButton locale={locale} className="btn btn-primary mt-4 w-full" place="contact" />
         </aside>
-        <div>
-          <h2 className="text-title-2 font-bold">{es ? "Escríbenos" : "Send us a message"}</h2>
-          <QuoteRequestForm locale={locale} leadType="contact" showCompany={false} analyticsEvent="contact_form_submit" />
-        </div>
+        {leadFormsEnabled ? (
+          <div>
+            <h2 className="text-title-2 font-bold">{es ? "Escríbenos" : "Send us a message"}</h2>
+            <QuoteRequestForm locale={locale} leadType="contact" showCompany={false} analyticsEvent="contact_form_submit" />
+          </div>
+        ) : (
+          <div>
+            <h2 className="text-title-2 font-bold">{es ? "Escríbenos por WhatsApp" : "Message us on WhatsApp"}</h2>
+            <p className="mt-3 text-ink-muted">{es ? "Cuéntanos recogida, destino, día y hora, número de vuelo y pasajeros, y te respondemos con el precio." : "Tell us your pickup, drop-off, day and time, flight number and passengers, and we will reply with the price."}</p>
+            <WhatsAppButton locale={locale} className="btn btn-accent btn-lg mt-6" place="contact_main" />
+          </div>
+        )}
       </section>
     </>
   );
@@ -212,7 +221,14 @@ export function PartnersPage({ locale }: { locale: Locale }) {
       <section id="apply" className="scroll-mt-20 bg-white py-14">
         <div className="container-page max-w-3xl">
           <h2 className="text-title-2 font-bold">{es ? "Solicitud de colaboración" : "Partnership application"}</h2>
-          <QuoteRequestForm locale={locale} leadType="partner" />
+          {leadFormsEnabled ? (
+            <QuoteRequestForm locale={locale} leadType="partner" />
+          ) : (
+            <>
+              <p className="mt-3 text-ink-muted">{es ? "Escríbenos por WhatsApp con el nombre de tu empresa y el tipo de colaboración." : "Message us on WhatsApp with your company name and the type of partnership."}</p>
+              <WhatsAppButton locale={locale} topic={{ service: es ? "Colaboración" : "Partnership" }} className="btn btn-accent btn-lg mt-6" place="partners" />
+            </>
+          )}
         </div>
       </section>
     </>
