@@ -92,7 +92,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="container-page">
           <SectionHeading id="fleet-title" title={t.home.fleetTitle} sub={t.home.fleetSub} />
           <FleetSection locale={locale} t={t} />
-          <p className="mt-8"><a href={pathFor("static:fleet", locale)} className="btn btn-secondary">{t.cta.viewFleet}</a></p>
+          {isPublished("static:fleet") && <p className="mt-8"><a href={pathFor("static:fleet", locale)} className="btn btn-secondary">{t.cta.viewFleet}</a></p>}
         </div>
       </section>
 

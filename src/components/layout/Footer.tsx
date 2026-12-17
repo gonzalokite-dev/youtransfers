@@ -61,7 +61,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
           <h2 className="font-display text-base font-semibold text-sun">{t.footer.company}</h2>
           <ul className={`mt-3 ${col}`}>
             <li><Link className={link} href={pathFor("static:about", locale)}>{t.nav.about}</Link></li>
-            <li><Link className={link} href={pathFor("static:fleet", locale)}>{t.nav.fleet}</Link></li>
+            {isPublished("static:fleet") && <li><Link className={link} href={pathFor("static:fleet", locale)}>{t.nav.fleet}</Link></li>}
             <li><Link className={link} href={pathFor("static:partners", locale)}>{t.nav.partners}</Link></li>
             <li><Link className={link} href={pathFor("static:guides", locale)}>{t.nav.guides}</Link></li>
             <li><Link className={link} href={pathFor("static:faqs", locale)}>{t.nav.faqs}</Link></li>

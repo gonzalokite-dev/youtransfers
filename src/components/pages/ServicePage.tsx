@@ -13,7 +13,7 @@ import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
 import { photoForRoute } from "@/lib/content/photos";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
-import { pathFor } from "@/lib/i18n/routes";
+import { isPublished, pathFor } from "@/lib/i18n/routes";
 import { breadcrumbLd, faqLd, graph, organizationLd, serviceLd, webPageLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
@@ -57,7 +57,7 @@ export function ServicePage({ locale, id }: { locale: Locale; id: ServiceId }) {
           <div className="card p-5">
             <h2 className="font-display text-lg font-semibold">{t.nav.fleet}</h2>
             <p className="mt-1 text-sm text-ink-soft">{t.home.fleetSub}</p>
-            <Link href={pathFor("static:fleet", locale)} className="mt-3 inline-block text-sm font-bold text-cobalt hover:underline">{t.cta.viewFleet}</Link>
+            {isPublished("static:fleet") && <Link href={pathFor("static:fleet", locale)} className="mt-3 inline-block text-sm font-bold text-cobalt hover:underline">{t.cta.viewFleet}</Link>}
           </div>
           <div className="card p-5">
             <h2 className="font-display text-lg font-semibold">{t.nav.contact}</h2>

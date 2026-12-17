@@ -12,7 +12,7 @@ const MIGRATE: Record<string, { id: string; cluster: Cluster; slug: string; extr
     cluster: "airport",
     slug: "private-vs-shared-airport-transfers-mallorca",
     related: ["taxi-from-palma-airport", "palma-airport-guide", "closest-resorts-to-palma-airport"],
-    extraBlocks: [{ type: "p", text: "See how a [private airport transfer](@service:airport) works, or check the [fleet](@static:fleet) to see seats and luggage space per vehicle. For larger parties, our [group transfers](@service:group) page explains how we plan several vehicles. On long routes such as [Calas de Mallorca](@destination:calas-de-mallorca) or [Alcúdia](@destination:alcudia), hotel stops on a shuttle add the most time. Comparing with a taxi? See our [Palma Airport taxi fares](@blog:taxi-from-palma-airport)." }],
+    extraBlocks: [{ type: "p", text: "See how a [private airport transfer](@service:airport) works, or see our [minibus transfers](@service:minibus) for larger families and luggage. For larger parties, our [group transfers](@service:group) page explains how we plan several vehicles. On long routes such as [Calas de Mallorca](@destination:calas-de-mallorca) or [Alcúdia](@destination:alcudia), hotel stops on a shuttle add the most time. Comparing with a taxi? See our [Palma Airport taxi fares](@blog:taxi-from-palma-airport)." }],
   },
   "children-en": {
     id: "airport-transfer-with-children",

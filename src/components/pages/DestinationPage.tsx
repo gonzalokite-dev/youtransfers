@@ -13,7 +13,7 @@ import { WhatsAppButton } from "@/components/whatsapp/WhatsApp";
 import { photoForRoute } from "@/lib/content/photos";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import type { Locale } from "@/lib/i18n/locales";
-import { pathFor } from "@/lib/i18n/routes";
+import { isPublished, pathFor } from "@/lib/i18n/routes";
 import { breadcrumbLd, faqLd, graph, organizationLd, serviceLd, webPageLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
@@ -61,7 +61,7 @@ export function DestinationPage({ locale, id }: { locale: Locale; id: string }) 
           <h2>{t.destination.tips}</h2>
           <ul>{c.tips.map((x) => <li key={x}>{x}</li>)}</ul>
           <h2>{t.destination.vehicles}</h2>
-          <p>{t.destination.vehiclesText} <Link href={pathFor("static:fleet", locale)} className="font-semibold text-cobalt underline">{t.cta.viewFleet}</Link></p>
+          <p>{t.destination.vehiclesText}{isPublished("static:fleet") && <> <Link href={pathFor("static:fleet", locale)} className="font-semibold text-cobalt underline">{t.cta.viewFleet}</Link></>}</p>
           <h2>{t.destination.pickup}</h2>
           <p>{t.destination.pickupText}</p>
           <h2>{t.destination.luggage}</h2>

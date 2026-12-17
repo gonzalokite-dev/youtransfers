@@ -22,7 +22,7 @@ export function MobileMenu({ entries, secondary, openLabel, closeLabel, language
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={btn}
         type="button"

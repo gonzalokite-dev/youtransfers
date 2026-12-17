@@ -128,7 +128,7 @@ export const guides: Guide[] = [
     ],
     faqs: [{ q: "Are private transfers more expensive than shuttles?", a: "Per person, often yes for one or two travellers. For families and groups, the gap narrows because you pay one price for the whole vehicle." }],
     sources: [],
-    related: ["service:private", "static:fleet", "destination:calas-de-mallorca"],
+    related: ["service:private", "service:minibus", "destination:calas-de-mallorca"],
   },
   {
     id: "children-en",
@@ -173,7 +173,7 @@ export const guides: Guide[] = [
     ],
     faqs: [{ q: "Do I need to request child seats in advance?", a: "Yes. Request them when you book, with each child's age, so they are fitted before pickup." }],
     sources: [],
-    related: ["service:airport", "static:fleet", "destination:alcudia", "destination:playa-de-muro"],
+    related: ["service:airport", "service:minibus", "destination:alcudia", "destination:playa-de-muro"],
   },
   {
     id: "taxi-o-transfer-es",

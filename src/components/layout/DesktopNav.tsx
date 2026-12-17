@@ -30,11 +30,11 @@ export function DesktopNav({ entries, label }: { entries: NavEntry[]; label: str
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, [open]);
 
-  const item = "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white";
+  const item = "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white";
 
   return (
-    <nav ref={root} aria-label={label} className="ml-4 hidden lg:block">
-      <ul className="flex items-center gap-1">
+    <nav ref={root} aria-label={label} className="ml-2 hidden xl:block">
+      <ul className="flex items-center gap-0.5">
         {entries.map((e) =>
           e.kind === "link" ? (
             <li key={e.href}><Link href={e.href} className={item}>{e.label}</Link></li>

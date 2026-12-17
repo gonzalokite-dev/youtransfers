@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const pages = ["/en/", "/es/", "/en/palma-airport-to-alcudia/", "/es/traslado-aeropuerto-palma-alcudia/", "/en/fleet/", "/en/palma-airport-transfers/", "/en/blog/", "/es/blog/", "/en/blog/palma-airport-guide/", "/es/blog/aeropuerto-palma-de-mallorca/", "/en/blog/taxi-from-palma-airport/", "/es/blog/tren-de-soller/"];
+const pages = ["/en/", "/es/", "/en/palma-airport-to-alcudia/", "/es/traslado-aeropuerto-palma-alcudia/", "/en/minibus-mallorca/", "/en/palma-airport-transfers/", "/en/blog/", "/es/blog/", "/en/blog/palma-airport-guide/", "/es/blog/aeropuerto-palma-de-mallorca/", "/en/blog/taxi-from-palma-airport/", "/es/blog/tren-de-soller/"];
 
 for (const path of pages) {
   test(`SEO basics ${path}`, async ({ page }) => {
@@ -38,7 +38,7 @@ test("no analytics tags are loaded before consent", async ({ page }) => {
 });
 
 test("no horizontal overflow on key pages", async ({ page }) => {
-  for (const path of ["/en/", "/en/palma-airport-to-alcudia/", "/es/traslados-aeropuerto-palma/", "/en/contact/", "/es/flota/", "/en/blog/", "/en/blog/taxi-from-palma-airport/", "/es/blog/donde-alojarse-en-mallorca/", "/en/blog/where-to-stay-in-mallorca/"]) {
+  for (const path of ["/en/", "/en/palma-airport-to-alcudia/", "/es/traslados-aeropuerto-palma/", "/en/contact/", "/es/minibus-autobus-grupos-mallorca/", "/en/blog/", "/en/blog/taxi-from-palma-airport/", "/es/blog/donde-alojarse-en-mallorca/", "/en/blog/where-to-stay-in-mallorca/"]) {
     await page.goto(path);
     const [sw, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     expect(sw, path).toBeLessThanOrEqual(vw);
@@ -64,12 +64,12 @@ test("service and destination pages link back to the blog", async ({ page }) => 
   await expect(page.locator('main a[href^="/es/blog/"]').first()).toBeVisible();
 });
 
-test("main navigation: crawlable dropdown links, keyboard and fits at 1024px", async ({ page, request, isMobile }) => {
+test("main navigation: crawlable dropdown links, keyboard and fits at 1280px", async ({ page, request, isMobile }) => {
   test.skip(isMobile, "desktop navigation");
   // Links must be present in the server HTML even when the menus are closed.
   const html = await (await request.get("/en/")).text();
   for (const href of ["/en/palma-airport-transfers/", "/en/palma-airport-to-alcudia/", "/en/minibus-mallorca/", "/en/blog/"]) expect(html).toContain(`href="${href}"`);
-  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav).toBeVisible();
@@ -102,4 +102,25 @@ test("booking engine is off: no date pickers, booking URLs redirect, sitemap and
   expect((await request.post("/api/quote/", { data: {} })).status()).toBe(404);
   expect((await request.get("/sitemap.xml")).status()).toBe(200);
   expect((await request.get("/robots.txt")).status()).toBe(200);
+});
+
+test("fleet page is unpublished: 404, not in sitemap, not linked", async ({ request }) => {
+  expect((await request.get("/en/fleet/")).status()).toBe(404);
+  expect((await request.get("/es/flota/")).status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).not.toContain("/fleet/");
+  expect(sitemap).not.toContain("/flota/");
+  for (const p of ["/en/", "/es/", "/en/palma-airport-transfers/", "/es/traslado-aeropuerto-palma-alcudia/", "/en/blog/palma-airport-guide/"]) {
+    const html = await (await request.get(p)).text();
+    expect(html, p).not.toMatch(/href="\/(en\/fleet|es\/flota)\/"/);
+  }
+});
+
+test("main menu links top keywords to their service pages", async ({ request }) => {
+  const en = await (await request.get("/en/")).text();
+  expect(en).toMatch(/href="\/en\/palma-airport-transfers\/"[^>]*>Palma Airport Transfers</);
+  expect(en).toMatch(/href="\/en\/private-transfers\/"[^>]*>Private Transfers</);
+  const es = await (await request.get("/es/")).text();
+  expect(es).toMatch(/href="\/es\/traslados-aeropuerto-palma\/"[^>]*>Traslados aeropuerto Palma</);
+  expect(es).toMatch(/href="\/es\/minibus-autobus-grupos-mallorca\/"[^>]*>Minibús Mallorca</);
 });
